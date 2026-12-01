@@ -3,6 +3,8 @@
 
 #include <stdbool.h>
 
+#define MAX_PLAYER_COUNT 6
+
 typedef struct
 {
 	int id;
