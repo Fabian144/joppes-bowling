@@ -64,7 +64,7 @@ int main(void)
 		case 2:
 		{
 			int id = get_int(
-				"Enter the id of the customer you want to delete: ", 1, 999999);
+				"Enter the id of the customer you want to delete: ", 1, MAX_CUSTOMER_ID);
 			int customer_index =
 				get_index_by_id(id, all_customers, total_customers);
 
@@ -91,7 +91,7 @@ int main(void)
 			break;
 		case 4:
 		{
-			int search_id = get_int("Enter customer id: ", 1, 999999);
+			int search_id = get_int("Enter customer id: ", 1, MAX_CUSTOMER_ID);
 			Customer customer = get_customer_by_id(search_id);
 
 			if (customer.id == search_id)
@@ -108,7 +108,7 @@ int main(void)
 		{
 			char new_name[MAX_CUSTOMER_NAME_LENGTH];
 
-			int id = get_int("Enter customer id: ", 1, 999999);
+			int id = get_int("Enter customer id: ", 1, MAX_CUSTOMER_ID);
 			get_string("Enter new name: ", new_name, MAX_CUSTOMER_NAME_LENGTH - 1);
 
 			if (!update_customer_name(id, new_name))
@@ -135,7 +135,7 @@ int main(void)
 		{
 			char new_address[MAX_CUSTOMER_ADDRESS_LENGTH];
 
-			int id = get_int("Enter customer id: ", 1, 999999);
+			int id = get_int("Enter customer id: ", 1, MAX_CUSTOMER_ID);
 			get_string(
 				"Enter new address: ", new_address, MAX_CUSTOMER_ADDRESS_LENGTH - 1);
 
@@ -163,8 +163,8 @@ int main(void)
 		{
 			int new_total_games;
 
-			int id = get_int("Enter customer id: ", 1, 999999);
-			new_total_games = get_int("Enter new total games: ", 0, 999999);
+			int id = get_int("Enter customer id: ", 1, MAX_CUSTOMER_ID);
+			new_total_games = get_int("Enter new total games: ", 0, MAX_CUSTOMER_ID);
 
 			if (!update_customer_total_games(id, new_total_games))
 			{
