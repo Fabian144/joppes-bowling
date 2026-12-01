@@ -20,6 +20,7 @@ extern Booking *all_bookings;
 extern int total_bookings;
 extern int lanes;
 
+bool check_booking_id_exists(const int id);
 bool allocate_memory_for_bookings(size_t amount);
 bool add_booking(const Booking *booking);
 
