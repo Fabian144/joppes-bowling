@@ -1,15 +1,23 @@
 #ifndef BOOKING_H
 #define BOOKING_H
 
+#include <stdbool.h>
+
 typedef struct
 {
-	int booking_id;
+	int id;
 	int customer_id;
 	int lane_number;
 	char date[12];
-	int time;
+	char time[12];
 	int player_count;
-	char status[12];
+	bool active;
 } Booking;
+
+extern Booking *all_bookings;
+extern int total_bookings;
+extern int lanes;
+
+bool add_booking(const Booking *booking);
 
 #endif
