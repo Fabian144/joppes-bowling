@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <string.h>
 #include "customer.h"
-#include "helpers.h"
 
 #define MIN_TOTAL_GAMES_OF_REGULAR 10
 
@@ -13,6 +12,50 @@ const char *scan_format =
 	"ID: %d; Name: %29[^;\n]; Address: %99[^;\n]; Games: %d; Regular: %s\n";
 const char *print_format =
 	"ID: %d; Name: %s; Address: %s; Games: %d; Regular: %s\n";
+
+/* ------------------- Internal helper functions ------------------- */
+
+bool check_id_exists(const int id)
+{
+	for (int i = 0; i < total_customers; i++)
+	{
+		if (all_customers[i].id == id)
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+int get_index_by_id(const int id)
+{
+	for (int i = 0; i < total_customers; i++)
+	{
+		if (all_customers[i].id == id)
+		{
+			return i;
+		}
+	}
+
+	return -1;
+}
+
+bool allocate_memory(size_t amount)
+{
+	Customer *tmp = realloc(all_customers, amount * sizeof(*all_customers));
+	if (tmp == NULL)
+	{
+		printf("Could not allocate memory for more customers.\n");
+		return false;
+	}
+
+	all_customers = tmp;
+	customer_limit = amount;
+	return true;
+}
+
+/* ------------------------ Main functions ------------------------- */
 
 bool load_customers_from_file(const char *filename)
 {
@@ -29,7 +72,7 @@ bool load_customers_from_file(const char *filename)
 	fscanf(file, "Total customers: %d\n", &prel_total_customers);
 
 	if (prel_total_customers >= customer_limit &&
-			!allocate_memory_for_customers(
+			!allocate_memory(
 				&all_customers, &customer_limit, prel_total_customers * 2))
 	{
 		return false;
@@ -97,7 +140,7 @@ bool add_customer(const Customer *customer)
 	}
 
 	if (total_customers == customer_limit &&
-			!allocate_memory_for_customers(
+			!allocate_memory(
 				&all_customers, &customer_limit, total_customers * 2))
 	{
 		return false;
