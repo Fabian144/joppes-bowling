@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "customer.h"
+#include "booking.h"
 #include "helpers.h"
 #include "safe_input.h"
 
@@ -10,9 +11,9 @@ int main(void)
 {
 	printf("Welcome to Joppes Bowling\n");
 
-	const char *filename = "customers.txt";
+	const char *customers_file = "customers.txt";
 
-	while (!load_customers_from_file(filename))
+	while (!load_customers_from_file(customers_file))
 	{
 		int retry = get_int("Press 1 to retry or 0 to exit: ", 0, 1);
 		if (retry)
@@ -50,10 +51,10 @@ int main(void)
 			new_customer.regular = false;
 
 			if (!add_customer(&new_customer) ||
-					!update_customers_in_file(filename))
+					!update_customers_in_file(customers_file))
 			{
 				printf("The customer has not been added.\n");
-				load_customers_from_file(filename);
+				load_customers_from_file(customers_file);
 				break;
 			}
 
@@ -70,15 +71,15 @@ int main(void)
 
 			if (!delete_customer(id))
 			{
-				load_customers_from_file(filename);
+				load_customers_from_file(customers_file);
 				break;
 			}
 
-			if (!update_customers_in_file(filename))
+			if (!update_customers_in_file(customers_file))
 			{
 				printf("The customer %s has not been deleted.\n",
 							 all_customers[customer_index].name);
-				load_customers_from_file(filename);
+				load_customers_from_file(customers_file);
 				break;
 			}
 
@@ -113,14 +114,14 @@ int main(void)
 
 			if (!update_customer_name(id, new_name))
 			{
-				load_customers_from_file(filename);
+				load_customers_from_file(customers_file);
 				break;
 			}
 
-			if (!update_customers_in_file(filename))
+			if (!update_customers_in_file(customers_file))
 			{
 				printf("The customers name has not been changed.\n");
-				load_customers_from_file(filename);
+				load_customers_from_file(customers_file);
 				break;
 			}
 
@@ -141,14 +142,14 @@ int main(void)
 
 			if (!update_customer_address(id, new_address))
 			{
-				load_customers_from_file(filename);
+				load_customers_from_file(customers_file);
 				break;
 			}
 
-			if (!update_customers_in_file(filename))
+			if (!update_customers_in_file(customers_file))
 			{
 				printf("The customers address has not been changed.\n");
-				load_customers_from_file(filename);
+				load_customers_from_file(customers_file);
 				break;
 			}
 
@@ -168,14 +169,14 @@ int main(void)
 
 			if (!update_customer_total_games(id, new_total_games))
 			{
-				load_customers_from_file(filename);
+				load_customers_from_file(customers_file);
 				break;
 			}
 
-			if (!update_customers_in_file(filename))
+			if (!update_customers_in_file(customers_file))
 			{
 				printf("The customers total games have not been changed.\n");
-				load_customers_from_file(filename);
+				load_customers_from_file(customers_file);
 				break;
 			}
 
