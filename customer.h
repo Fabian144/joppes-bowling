@@ -3,9 +3,10 @@
 
 #include <stdbool.h>
 
+#define MAX_CUSTOMER_ID 999999
 #define MAX_CUSTOMER_NAME_LENGTH 30
 #define MAX_CUSTOMER_ADDRESS_LENGTH 100
-#define MAX_CUSTOMER_ID 999999
+#define MIN_TOTAL_GAMES_OF_REGULAR 10
 
 typedef struct
 {
