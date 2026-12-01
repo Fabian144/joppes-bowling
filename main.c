@@ -1,8 +1,6 @@
 #include <stdio.h>
-#include <stdlib.h>
 #include "customer.h"
 #include "booking.h"
-#include "helpers.h"
 #include "safe_input.h"
 
 void print_menu();
@@ -12,6 +10,7 @@ int main(void)
 	printf("Welcome to Joppes Bowling\n");
 
 	const char *customers_file = "customers.txt";
+	const char *bookings_file = "bookings.txt";
 
 	while (!load_customers_from_file(customers_file))
 	{
@@ -66,7 +65,7 @@ int main(void)
 		{
 			int id = get_int(
 				"Enter the id of the customer you want to delete: ", 1, MAX_CUSTOMER_ID);
-			if (!check_id_exists(id, all_customers, total_customers))
+			if (!check_customer_id_exists(id))
 			{
 				printf("Customer does not exist.");
 				break;
@@ -112,7 +111,7 @@ int main(void)
 			char new_name[MAX_CUSTOMER_NAME_LENGTH];
 
 			int id = get_int("Enter customer id: ", 1, MAX_CUSTOMER_ID);
-			if (!check_id_exists(id, all_customers, total_customers))
+			if (!check_customer_id_exists(id))
 			{
 				printf("Customer does not exist.");
 				break;
@@ -140,7 +139,7 @@ int main(void)
 			char new_address[MAX_CUSTOMER_ADDRESS_LENGTH];
 
 			int id = get_int("Enter customer id: ", 1, MAX_CUSTOMER_ID);
-			if (!check_id_exists(id, all_customers, total_customers))
+			if (!check_customer_id_exists(id))
 			{
 				printf("Customer does not exist.");
 				break;
@@ -169,7 +168,7 @@ int main(void)
 			int new_total_games;
 
 			int id = get_int("Enter customer id: ", 1, MAX_CUSTOMER_ID);
-			if (!check_id_exists(id, all_customers, total_customers))
+			if (!check_customer_id_exists(id))
 			{
 				printf("Customer does not exist.");
 				break;
@@ -190,6 +189,42 @@ int main(void)
 
 			printf("The customers total games have been changed!\n");
 			print_customer(&all_customers[customer_index]);
+			break;
+		}
+		case 8:
+		{
+			Booking new_booking;
+
+			new_booking.id =
+				total_bookings == 0 ? 1 : all_bookings[total_bookings - 1].id + 1;
+
+			new_booking.customer_id = get_int("Enter customer ID: ", 0, MAX_CUSTOMER_ID);
+			if (!check_booking_id_exists(new_booking.customer_id))
+			{
+				printf("Customer does not exist.");
+				break;
+			}
+
+			new_booking.lane_number = get_int("Enter choice: ", 1, lanes);
+			get_string(
+				"Enter booking date (yyyy-mm-dd): ", new_booking.date, sizeof(new_booking.date));
+			get_string(
+				"Enter booking time (HH:MM-HH:MM): ", new_booking.time, sizeof(new_booking.time));
+			new_booking.player_count = get_int("Enter choice: ", 0, MAX_PLAYER_COUNT);
+			new_booking.active = true;
+
+			add_booking(&new_booking);
+
+			/* if (!add_booking(&new_booking) ||
+					!update_bookings_in_file(bookings_file))
+			{
+				printf("The booking has not been added.\n");
+				load_boookings_from_file(bookings_file);
+				break;
+			}
+
+			printf("Booking added!\n");
+			print_booking(&new_booking); */
 			break;
 		}
 		case 0:

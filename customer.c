@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 #include "customer.h"
 
 #define MIN_TOTAL_GAMES_OF_REGULAR 10
@@ -15,7 +16,7 @@ const char *print_format =
 
 /* ------------------- Internal helper functions ------------------- */
 
-bool check_id_exists(const int id)
+bool check_customer_id_exists(const int id)
 {
 	for (int i = 0; i < total_customers; i++)
 	{
@@ -41,7 +42,7 @@ int get_index_by_id(const int id)
 	return -1;
 }
 
-bool allocate_memory(size_t amount)
+bool allocate_memory_for_customers(size_t amount)
 {
 	Customer *tmp = realloc(all_customers, amount * sizeof(*all_customers));
 	if (tmp == NULL)
@@ -71,9 +72,7 @@ bool load_customers_from_file(const char *filename)
 	int prel_total_customers = 0;
 	fscanf(file, "Total customers: %d\n", &prel_total_customers);
 
-	if (prel_total_customers >= customer_limit &&
-			!allocate_memory(
-				&all_customers, &customer_limit, prel_total_customers * 2))
+	if (prel_total_customers >= customer_limit && !allocate_memory_for_customers(prel_total_customers * 2))
 	{
 		return false;
 	}
@@ -133,15 +132,13 @@ bool update_customers_in_file(const char *filename)
 
 bool add_customer(const Customer *customer)
 {
-	if (check_id_exists(customer->id, all_customers, total_customers))
+	if (check_customer_id_exists(customer->id))
 	{
 		printf("Customer already exists.\n");
 		return false;
 	}
 
-	if (total_customers == customer_limit &&
-			!allocate_memory(
-				&all_customers, &customer_limit, total_customers * 2))
+	if (total_customers == customer_limit && !allocate_memory_for_customers(total_customers * 2))
 	{
 		return false;
 	}
@@ -158,7 +155,7 @@ bool add_customer(const Customer *customer)
 
 bool delete_customer(int id)
 {
-	if (!check_id_exists(id, all_customers, total_customers))
+	if (!check_customer_id_exists(id))
 	{
 		printf("Customer does not exist.\n");
 		return false;
@@ -177,7 +174,7 @@ bool delete_customer(int id)
 
 bool update_customer_name(int id, char *new_name)
 {
-	if (!check_id_exists(id, all_customers, total_customers))
+	if (!check_customer_id_exists(id))
 	{
 		printf("Customer does not exist.\n");
 		return false;
@@ -197,7 +194,7 @@ bool update_customer_name(int id, char *new_name)
 
 bool update_customer_address(int id, char *new_address)
 {
-	if (!check_id_exists(id, all_customers, total_customers))
+	if (!check_customer_id_exists(id))
 	{
 		printf("Customer does not exist.\n");
 		return false;
@@ -217,7 +214,7 @@ bool update_customer_address(int id, char *new_address)
 
 bool update_customer_total_games(int id, int new_total)
 {
-	if (!check_id_exists(id, all_customers, total_customers))
+	if (!check_customer_id_exists(id))
 	{
 		printf("Customer does not exist.\n");
 		return false;
