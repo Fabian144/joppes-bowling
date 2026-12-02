@@ -57,9 +57,7 @@ bool load_customers_from_file(const char *filename)
 	FILE *file = fopen(filename, "r");
 	if (file == NULL)
 	{
-		printf("Could not load customers because the file %s does not exist or "
-					 "could not be read.\n",
-					 filename);
+		printf("Could not load customers because the file %s does not exist or could not be read.\n", filename);
 		return false;
 	}
 
@@ -102,9 +100,7 @@ bool update_customers_in_file(const char *filename)
 	FILE *file = fopen(filename, "w");
 	if (file == NULL)
 	{
-		printf("Could not sync customer data because the file %s does not exist or "
-					 "could not be read.\n",
-					 filename);
+		printf("Could not sync customer data because the file %s does not exist or could not be read.\n", filename);
 		return false;
 	}
 
