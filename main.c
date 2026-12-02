@@ -32,7 +32,7 @@ int main(void)
 	while (run_program)
 	{
 		print_menu();
-		user_choice = get_int("Enter choice: ", 0, 8);
+		user_choice = get_int("Enter choice: ", 0, 9);
 
 		switch (user_choice)
 		{
@@ -227,6 +227,9 @@ int main(void)
 			print_booking(&new_booking); */
 			break;
 		}
+		case 9:
+			print_all_bookings();
+			break;
 		case 0:
 		{
 			run_program = false;
@@ -252,5 +255,6 @@ void print_menu()
 	printf("6. Update a customers address\n");
 	printf("7. Update a customers total games\n");
 	printf("8. Add a booking\n");
+	printf("9. Show all bookings\n");
 	printf("0. Quit\n");
 }
