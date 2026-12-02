@@ -170,7 +170,7 @@ int main(void)
 			int id = get_int("Enter customer id: ", 1, MAX_CUSTOMER_ID);
 			if (!check_customer_id_exists(id))
 			{
-				printf("Customer does not exist.");
+				printf("Customer does not exist.\n");
 				break;
 			}
 
@@ -199,18 +199,18 @@ int main(void)
 				total_bookings == 0 ? 1 : all_bookings[total_bookings - 1].id + 1;
 
 			new_booking.customer_id = get_int("Enter customer ID: ", 0, MAX_CUSTOMER_ID);
-			if (!check_booking_id_exists(new_booking.customer_id))
+			if (!check_customer_id_exists(new_booking.customer_id))
 			{
-				printf("Customer does not exist.");
+				printf("Customer does not exist.\n");
 				break;
 			}
 
-			new_booking.lane_number = get_int("Enter choice: ", 1, lanes);
+			new_booking.lane_number = get_int("Enter lane number: ", 1, lanes);
 			get_string(
 				"Enter booking date (yyyy-mm-dd): ", new_booking.date, sizeof(new_booking.date));
 			get_string(
 				"Enter booking time (HH:MM-HH:MM): ", new_booking.time, sizeof(new_booking.time));
-			new_booking.player_count = get_int("Enter choice: ", 0, MAX_PLAYER_COUNT);
+			new_booking.player_count = get_int("Enter number of players: ", 0, MAX_PLAYER_COUNT);
 			new_booking.active = true;
 
 			add_booking(&new_booking);
