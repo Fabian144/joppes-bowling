@@ -132,14 +132,14 @@ bool add_customer(const Customer *customer)
 		return false;
 	}
 
-	if (total_customers == customer_limit && !allocate_memory_for_customers(total_customers * 2))
+	if (total_customers == customer_limit)
 	{
-		return false;
-	}
-
-	if (total_customers == 0)
-	{
-		allocate_memory_for_customers(5);
+		size_t new_total = total_customers == 0 ? 5 : total_customers * 2;
+		
+		if (!allocate_memory_for_customers(new_total))
+		{
+			return false;
+		}
 	}
 
 	all_customers[total_customers].id = customer->id;
