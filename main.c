@@ -13,7 +13,7 @@ int main(void)
 	const char *customers_file = "customers.txt";
 	const char *bookings_file = "bookings.txt";
 
-	while (!load_customers_from_file(customers_file))
+	while (!load_customers_from_file(customers_file) || !load_bookings_from_file(bookings_file))
 	{
 		int retry = get_int("Press 1 to retry or 0 to exit: ", 0, 1);
 		if (retry)
@@ -32,7 +32,7 @@ int main(void)
 	while (run_program)
 	{
 		print_menu();
-		user_choice = get_int("Enter choice: ", 0, 7);
+		user_choice = get_int("Enter choice: ", 0, 8);
 
 		switch (user_choice)
 		{
@@ -68,7 +68,7 @@ int main(void)
 				"Enter the id of the customer you want to delete: ", 1, MAX_CUSTOMER_ID);
 			if (!check_customer_id_exists(id))
 			{
-				printf("Customer does not exist.");
+				printf("Customer does not exist.\n");
 				break;
 			}
 
@@ -113,7 +113,7 @@ int main(void)
 			int id = get_int("Enter customer id: ", 1, MAX_CUSTOMER_ID);
 			if (!check_customer_id_exists(id))
 			{
-				printf("Customer does not exist.");
+				printf("Customer does not exist.\n");
 				break;
 			}
 
@@ -141,7 +141,7 @@ int main(void)
 			int id = get_int("Enter customer id: ", 1, MAX_CUSTOMER_ID);
 			if (!check_customer_id_exists(id))
 			{
-				printf("Customer does not exist.");
+				printf("Customer does not exist.\n");
 				break;
 			}
 
