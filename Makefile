@@ -3,7 +3,7 @@ CFLAGS = -g -Wall -Wextra -Wpedantic -std=c17 -MMD -MP
 DIRECTORY = build
 PROGRAM = bowling
 
-OBJS = $(DIRECTORY)/main.o $(DIRECTORY)/customer.o $(DIRECTORY)/helpers.o $(DIRECTORY)/safe_input.o 
+OBJS = $(DIRECTORY)/main.o $(DIRECTORY)/customer.o $(DIRECTORY)/booking.o $(DIRECTORY)/safe_input.o 
 
 $(DIRECTORY)/$(PROGRAM): $(OBJS)
 	$(CC) $(CFLAGS) $^ -o $@
