@@ -82,7 +82,7 @@ bool load_customers_from_file(const char *filename)
 								&all_customers[count].total_games,
 								regular_customer) == 5)
 	{
-		if (strcmp(regular_customer, "true") == 0)
+		if (strcmp(regular_customer, "Yes") == 0)
 		{
 			all_customers[count].regular = true;
 		}
@@ -117,7 +117,7 @@ bool update_customers_in_file(const char *filename)
 						all_customers[i].name,
 						all_customers[i].address,
 						all_customers[i].total_games,
-						all_customers[i].regular ? "true" : "false");
+						all_customers[i].regular ? "Yes" : "No");
 	}
 
 	fclose(file);
@@ -132,14 +132,14 @@ bool add_customer(const Customer *customer)
 		return false;
 	}
 
-	if (total_customers == 0)
-	{
-		allocate_memory_for_customers(5);
-	}
-
 	if (total_customers == customer_limit && !allocate_memory_for_customers(total_customers * 2))
 	{
 		return false;
+	}
+
+	if (total_customers == 0)
+	{
+		allocate_memory_for_customers(5);
 	}
 
 	all_customers[total_customers].id = customer->id;
@@ -247,7 +247,7 @@ void print_customer(const Customer *customer)
 	printf("Name    = %s\n", customer->name);
 	printf("Address = %s\n", customer->address);
 	printf("Games   = %d\n", customer->total_games);
-	printf("Regular = %s\n\n", customer->regular == true ? "Yes" : "No");
+	printf("Regular = %s\n\n", customer->regular ? "Yes" : "No");
 }
 
 void print_all_customers(void)
