@@ -135,7 +135,7 @@ bool add_customer(const Customer *customer)
 	if (total_customers == customer_limit)
 	{
 		size_t new_total = total_customers == 0 ? 5 : total_customers * 2;
-		
+
 		if (!allocate_memory_for_customers(new_total))
 		{
 			return false;
@@ -219,20 +219,15 @@ bool update_customer_total_games(int id, int new_total)
 		return false;
 	}
 
+	Customer found_customer;
+
 	for (int i = 0; i < total_customers; i++)
 	{
 		if (all_customers[i].id == id)
 		{
-			all_customers[i].total_games = new_total;
-
-			if (all_customers[i].total_games >= MIN_TOTAL_GAMES_OF_REGULAR)
-			{
-				all_customers[i].regular = true;
-			}
-			else
-			{
-				all_customers[i].regular = false;
-			}
+			found_customer = all_customers[i];
+			found_customer.total_games = new_total;
+			found_customer.regular = found_customer.total_games >= MIN_TOTAL_GAMES_OF_REGULAR ? true : false;
 			return true;
 		}
 	}
@@ -258,8 +253,7 @@ void print_all_customers(void)
 	}
 }
 
-Customer
-get_customer_by_id(int id)
+Customer get_customer_by_id(int id)
 {
 	for (int i = 0; i < total_customers; i++)
 	{
