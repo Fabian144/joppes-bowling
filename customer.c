@@ -132,6 +132,11 @@ bool add_customer(const Customer *customer)
 		return false;
 	}
 
+	if (total_customers == 0)
+	{
+		allocate_memory_for_customers(5);
+	}
+
 	if (total_customers == customer_limit && !allocate_memory_for_customers(total_customers * 2))
 	{
 		return false;
