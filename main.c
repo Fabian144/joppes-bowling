@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include "customer.h"
 #include "booking.h"
 #include "safe_input.h"
