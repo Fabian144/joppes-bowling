@@ -161,7 +161,7 @@ bool delete_customer(int id)
 		return false;
 	}
 
-	int customer_index = get_index_by_id(id, all_customers, total_customers);
+	int customer_index = get_index_by_id(id);
 
 	for (int i = customer_index; i < total_customers - 1; i++)
 	{
