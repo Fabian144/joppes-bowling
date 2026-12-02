@@ -63,3 +63,23 @@ bool add_booking(const Booking *booking)
 	total_bookings++;
 	return true;
 }
+
+void print_booking(const Booking *booking)
+{
+	printf("\nBooking %d:   \n", booking->id);
+	printf("ID       = %d\n", booking->id);
+	printf("Customer = %d\n", booking->customer_id);
+	printf("Lane     = %d\n", booking->lane_number);
+	printf("Date     = %s\n", booking->date);
+	printf("Time     = %s\n", booking->time);
+	printf("Players  = %d\n", booking->player_count);
+	printf("Active   = %s\n", booking->active ? "Yes" : "No");
+}
+
+void print_all_bookings(void)
+{
+	for (int i = 0; i < total_bookings; i++)
+	{
+		print_booking(&all_bookings[i]);
+	}
+}
