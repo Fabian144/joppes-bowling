@@ -213,18 +213,16 @@ int main(void)
 			new_booking.player_count = get_int("Enter number of players: ", 0, MAX_PLAYER_COUNT);
 			new_booking.active = true;
 
-			add_booking(&new_booking);
-
-			/* if (!add_booking(&new_booking) ||
+			if (!add_booking(&new_booking) ||
 					!update_bookings_in_file(bookings_file))
 			{
 				printf("The booking has not been added.\n");
-				load_boookings_from_file(bookings_file);
+				load_bookings_from_file(bookings_file);
 				break;
 			}
 
 			printf("Booking added!\n");
-			print_booking(&new_booking); */
+			print_booking(&new_booking);
 			break;
 		}
 		case 9:

@@ -8,7 +8,8 @@ int total_bookings = 0;
 int booking_limit = 0;
 int lanes = 15;
 
-/* ------------------- Internal helper functions ------------------- */
+const char *format_scan = "ID: %d; Customer ID: %d; Lane number: %d; Date: %11[^;]; Time: %11[^;\n]; Player count: %d; Active: %s\n";
+const char *format_print = "ID: %d; Customer ID: %d; Lane number: %d; Date: %s; Time: %s; Player count: %d; Active: %s\n";
 
 bool check_booking_id_exists(const int id)
 {
@@ -37,7 +38,79 @@ bool allocate_memory_for_bookings(size_t amount)
 	return true;
 }
 
-/* ------------------------ Main functions ------------------------- */
+bool load_bookings_from_file(const char *filename)
+{
+	FILE *file = fopen(filename, "r");
+	if (file == NULL)
+	{
+		printf("Could not load bookings because the file %s does not exist or could not be read.\n", filename);
+		return false;
+	}
+
+	int prel_total_bookings = 0;
+	fscanf(file, "Total bookings: %d\n", &prel_total_bookings);
+
+	if (prel_total_bookings >= booking_limit && !allocate_memory_for_bookings(prel_total_bookings * 2))
+	{
+		return false;
+	}
+
+	total_bookings = prel_total_bookings;
+	int count = 0;
+	char active_booking[6];
+	while (fscanf(file,
+								format_scan,
+								&all_bookings[count].id,
+								&all_bookings[count].customer_id,
+								&all_bookings[count].lane_number,
+								all_bookings[count].date,
+								all_bookings[count].time,
+								&all_bookings[count].player_count,
+								active_booking) == 7)
+	{
+		if (strcmp(active_booking, "Yes") == 0)
+		{
+			all_bookings[count].active = true;
+		}
+		else
+		{
+			all_bookings[count].active = false;
+		}
+		count++;
+	}
+
+	fclose(file);
+	return true;
+}
+
+bool update_bookings_in_file(const char *filename)
+{
+	FILE *file = fopen(filename, "w");
+	if (file == NULL)
+	{
+		printf("Could not sync booking data because the file %s does not exist or "
+					 "could not be read.\n",
+					 filename);
+		return false;
+	}
+
+	fprintf(file, "Total bookings: %d\n", total_bookings);
+	for (int i = 0; i < total_bookings; i++)
+	{
+		fprintf(file,
+						format_print,
+						all_bookings[i].id,
+						all_bookings[i].customer_id,
+						all_bookings[i].lane_number,
+						all_bookings[i].date,
+						all_bookings[i].time,
+						all_bookings[i].player_count,
+						all_bookings[i].active ? "Yes" : "No");
+	}
+
+	fclose(file);
+	return true;
+}
 
 bool add_booking(const Booking *booking)
 {
@@ -47,9 +120,14 @@ bool add_booking(const Booking *booking)
 		return false;
 	}
 
-	if (total_bookings == booking_limit && !allocate_memory_for_bookings(total_bookings * 2))
+	if (total_bookings == booking_limit)
 	{
-		return false;
+		size_t new_total = total_bookings == 0 ? 5 : total_bookings * 2;
+
+		if (!allocate_memory_for_bookings(new_total))
+		{
+			return false;
+		}
 	}
 
 	all_bookings[total_bookings].id = booking->id;
