@@ -73,8 +73,7 @@ int main(void)
 
 			delete_customer(id);
 
-			int customer_index =
-				get_index_by_id(id, all_customers, total_customers);
+			int customer_index = get_index_by_id(id);
 
 			if (!update_customers_in_file(customers_file))
 			{
@@ -128,7 +127,7 @@ int main(void)
 			}
 
 			int customer_index =
-				get_index_by_id(id, all_customers, total_customers);
+				get_index_by_id(id);
 
 			printf("The customers name has been changed!\n");
 			print_customer(&all_customers[customer_index]);
@@ -157,7 +156,7 @@ int main(void)
 			}
 
 			int customer_index =
-				get_index_by_id(id, all_customers, total_customers);
+				get_index_by_id(id);
 
 			printf("The customers address has been changed!\n");
 			print_customer(&all_customers[customer_index]);
@@ -185,7 +184,7 @@ int main(void)
 			}
 
 			int customer_index =
-				get_index_by_id(id, all_customers, total_customers);
+				get_index_by_id(id);
 
 			printf("The customers total games have been changed!\n");
 			print_customer(&all_customers[customer_index]);
