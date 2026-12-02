@@ -9,12 +9,8 @@ Customer *all_customers = NULL;
 int total_customers = 0;
 int customer_limit = 0;
 
-const char *scan_format =
-	"ID: %d; Name: %29[^;\n]; Address: %99[^;\n]; Games: %d; Regular: %s\n";
-const char *print_format =
-	"ID: %d; Name: %s; Address: %s; Games: %d; Regular: %s\n";
-
-/* ------------------- Internal helper functions ------------------- */
+const char *scan_format = "ID: %d; Name: %29[^;\n]; Address: %99[^;\n]; Games: %d; Regular: %s\n";
+const char *print_format = "ID: %d; Name: %s; Address: %s; Games: %d; Regular: %s\n";
 
 bool check_customer_id_exists(const int id)
 {
@@ -55,8 +51,6 @@ bool allocate_memory_for_customers(size_t amount)
 	customer_limit = amount;
 	return true;
 }
-
-/* ------------------------ Main functions ------------------------- */
 
 bool load_customers_from_file(const char *filename)
 {
