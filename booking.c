@@ -88,9 +88,7 @@ bool update_bookings_in_file(const char *filename)
 	FILE *file = fopen(filename, "w");
 	if (file == NULL)
 	{
-		printf("Could not sync booking data because the file %s does not exist or "
-					 "could not be read.\n",
-					 filename);
+		printf("Could not sync booking data because the file %s does not exist or could not be read.\n", filename);
 		return false;
 	}
 
