@@ -14,7 +14,7 @@ Joppe's Bowling needs a reliable booking system to replace its notebook and stic
 
 - [x] Register a new customer.
 - [x] Display all registered customers.
-- [x] Search for a customer by their unique customer ID.
+- [x] Search for a customer by their ID.
 - [x] Update a customer's name.
 - [x] Update a customer's address.
 - [x] Update the number of times a customer has bowled.
@@ -22,7 +22,7 @@ Joppe's Bowling needs a reliable booking system to replace its notebook and stic
 
 ### Booking Management
 
-- [ ] Create and view bookings.
+- [x] Create and view bookings.
 - [ ] Search bookings by customer, lane, or date.
 - [ ] Cancel bookings.
 - [ ] Check lane availability.
@@ -32,7 +32,7 @@ Joppe's Bowling needs a reliable booking system to replace its notebook and stic
 ### Data Storage
 
 - [x] Save customer information to files.
-- [ ] Save booking information to files.
+- [x] Save booking information to files.
 - [x] Load previously saved information when the program starts.
 - [x] Preserve all saved data when the program exits.
 - [x] Handle missing or unreadable data files gracefully.
