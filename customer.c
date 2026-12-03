@@ -262,3 +262,17 @@ Customer get_customer_by_id(int id)
 	Customer c = {-1, "John Doe", "Void", -1, false};
 	return c;
 }
+
+Customer get_customer_by_name(char *name)
+{
+	for (int i = 0; i < total_customers; i++)
+	{
+		if (strstr(all_customers[i].name, name) != NULL)
+		{
+			return all_customers[i];
+		}
+	}
+
+	Customer c = {-1, "John Doe", "Void", -1, false};
+	return c;
+}

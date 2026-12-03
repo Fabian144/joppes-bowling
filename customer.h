@@ -31,6 +31,6 @@ bool update_customer_address(int id, char *new_address);
 bool update_customer_total_games(int id, int new_total);
 void print_customer(const Customer *customer);
 void print_all_customers(void);
-Customer
-get_customer_by_id(int id);
+Customer get_customer_by_id(int id);
+Customer get_customer_by_name(char *name);
 #endif

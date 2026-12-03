@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 #include <stdlib.h>
 #include "booking.h"
 #include "customer.h"
@@ -32,7 +33,7 @@ int main(void)
 	while (run_program)
 	{
 		print_menu();
-		user_choice = get_int("Enter choice: ", 0, 9);
+		user_choice = get_int("Enter choice: ", 0, 10);
 
 		switch (user_choice)
 		{
@@ -100,6 +101,23 @@ int main(void)
 		}
 		case 5:
 		{
+			char search_name[MAX_CUSTOMER_NAME_LENGTH];
+
+			get_string("Enter customer name (case sensitive): ", search_name, MAX_CUSTOMER_NAME_LENGTH);
+			Customer customer = get_customer_by_name(search_name);
+
+			if (strstr(customer.name, search_name) != NULL)
+			{
+				printf("We found the customer!\n");
+				print_customer(&customer);
+				break;
+			}
+
+			printf("We did not find the magic customer!\n");
+			break;
+		}
+		case 6:
+		{
 			char new_name[MAX_CUSTOMER_NAME_LENGTH];
 
 			int id = get_int("Enter customer id: ", 1, MAX_CUSTOMER_ID);
@@ -125,7 +143,7 @@ int main(void)
 			print_customer(&all_customers[customer_index]);
 			break;
 		}
-		case 6:
+		case 7:
 		{
 			char new_address[MAX_CUSTOMER_ADDRESS_LENGTH];
 
@@ -152,7 +170,7 @@ int main(void)
 			print_customer(&all_customers[customer_index]);
 			break;
 		}
-		case 7:
+		case 8:
 		{
 			int new_total_games;
 
@@ -179,7 +197,7 @@ int main(void)
 			print_customer(&all_customers[customer_index]);
 			break;
 		}
-		case 8:
+		case 9:
 		{
 			Booking new_booking;
 
@@ -209,7 +227,7 @@ int main(void)
 			print_booking(&new_booking);
 			break;
 		}
-		case 9:
+		case 10:
 			print_all_bookings();
 			break;
 		case 0:
@@ -232,11 +250,12 @@ void print_menu()
 	printf("\n1. Create a new customer\n");
 	printf("2. Delete a customer\n");
 	printf("3. Show all customers\n");
-	printf("4. Search for a customer\n");
-	printf("5. Update a customers name\n");
-	printf("6. Update a customers address\n");
-	printf("7. Update a customers total games\n");
-	printf("8. Add a booking\n");
-	printf("9. Show all bookings\n");
+	printf("4. Search for a customer by ID\n");
+	printf("5. Search for a customer by name\n");
+	printf("6. Update a customers name\n");
+	printf("7. Update a customers address\n");
+	printf("8. Update a customers total games\n");
+	printf("9. Add a booking\n");
+	printf("10. Show all bookings\n");
 	printf("0. Quit\n");
 }
