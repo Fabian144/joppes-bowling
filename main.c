@@ -47,20 +47,21 @@ int main(void)
 			new_customer.total_games = 0;
 			new_customer.regular = false;
 
-			if (!add_customer(&new_customer) || !update_customers_in_file(customers_file))
+			if (add_customer(&new_customer) && update_customers_in_file(customers_file))
 			{
-				printf("The customer has not been added.\n");
-				load_customers_from_file(customers_file);
+				printf("Customer added!\n");
+				print_customer(&new_customer);
 				break;
 			}
 
-			printf("Customer added!\n");
-			print_customer(&new_customer);
+			printf("The customer has not been added.\n");
+			load_customers_from_file(customers_file);
 			break;
 		}
 		case 2:
 		{
 			int id = get_int("Enter the id of the customer you want to delete: ", 1, MAX_CUSTOMER_ID);
+
 			if (!check_customer_id_exists(id))
 			{
 				printf("Customer does not exist.\n");
@@ -71,14 +72,14 @@ int main(void)
 
 			int customer_index = get_index_by_id(id);
 
-			if (!update_customers_in_file(customers_file))
+			if (update_customers_in_file(customers_file))
 			{
-				printf("The customer %s has not been deleted.\n", all_customers[customer_index].name);
-				load_customers_from_file(customers_file);
+				printf("The customer %s has been deleted!\n", all_customers[customer_index].name);
 				break;
 			}
 
-			printf("The customer %s has been deleted!\n", all_customers[customer_index].name);
+			printf("The customer %s has not been deleted.\n", all_customers[customer_index].name);
+			load_customers_from_file(customers_file);
 			break;
 		}
 		case 3:
@@ -87,6 +88,7 @@ int main(void)
 		case 4:
 		{
 			int search_id = get_int("Enter customer id: ", 1, MAX_CUSTOMER_ID);
+
 			Customer customer = get_customer_by_id(search_id);
 
 			if (customer.id == search_id)
@@ -119,8 +121,8 @@ int main(void)
 		case 6:
 		{
 			char new_name[MAX_CUSTOMER_NAME_LENGTH];
-
 			int id = get_int("Enter customer id: ", 1, MAX_CUSTOMER_ID);
+
 			if (!check_customer_id_exists(id))
 			{
 				printf("Customer does not exist.\n");
@@ -130,24 +132,24 @@ int main(void)
 			get_string("Enter new name: ", new_name, MAX_CUSTOMER_NAME_LENGTH - 1);
 			update_customer_name(id, new_name);
 
-			if (!update_customers_in_file(customers_file))
+			if (update_customers_in_file(customers_file))
 			{
-				printf("The customers name has not been changed.\n");
-				load_customers_from_file(customers_file);
+				int customer_index = get_index_by_id(id);
+
+				printf("The customers name has been changed!\n");
+				print_customer(&all_customers[customer_index]);
 				break;
 			}
 
-			int customer_index = get_index_by_id(id);
-
-			printf("The customers name has been changed!\n");
-			print_customer(&all_customers[customer_index]);
+			printf("The customers name has not been changed.\n");
+			load_customers_from_file(customers_file);
 			break;
 		}
 		case 7:
 		{
 			char new_address[MAX_CUSTOMER_ADDRESS_LENGTH];
-
 			int id = get_int("Enter customer id: ", 1, MAX_CUSTOMER_ID);
+
 			if (!check_customer_id_exists(id))
 			{
 				printf("Customer does not exist.\n");
@@ -157,24 +159,24 @@ int main(void)
 			get_string("Enter new address: ", new_address, MAX_CUSTOMER_ADDRESS_LENGTH - 1);
 			update_customer_address(id, new_address);
 
-			if (!update_customers_in_file(customers_file))
+			if (update_customers_in_file(customers_file))
 			{
-				printf("The customers address has not been changed.\n");
-				load_customers_from_file(customers_file);
+				int customer_index = get_index_by_id(id);
+
+				printf("The customers address has been changed!\n");
+				print_customer(&all_customers[customer_index]);
 				break;
 			}
 
-			int customer_index = get_index_by_id(id);
-
-			printf("The customers address has been changed!\n");
-			print_customer(&all_customers[customer_index]);
+			printf("The customers address has not been changed.\n");
+			load_customers_from_file(customers_file);
 			break;
 		}
 		case 8:
 		{
 			int new_total_games;
-
 			int id = get_int("Enter customer id: ", 1, MAX_CUSTOMER_ID);
+
 			if (!check_customer_id_exists(id))
 			{
 				printf("Customer does not exist.\n");
@@ -184,17 +186,17 @@ int main(void)
 			new_total_games = get_int("Enter new total games: ", 0, MAX_CUSTOMER_ID);
 			update_customer_total_games(id, new_total_games);
 
-			if (!update_customers_in_file(customers_file))
+			if (update_customers_in_file(customers_file))
 			{
-				printf("The customers total games have not been changed.\n");
-				load_customers_from_file(customers_file);
+				int customer_index = get_index_by_id(id);
+
+				printf("The customers total games have been changed!\n");
+				print_customer(&all_customers[customer_index]);
 				break;
 			}
 
-			int customer_index = get_index_by_id(id);
-
-			printf("The customers total games have been changed!\n");
-			print_customer(&all_customers[customer_index]);
+			printf("The customers total games have not been changed.\n");
+			load_customers_from_file(customers_file);
 			break;
 		}
 		case 9:
@@ -202,8 +204,8 @@ int main(void)
 			Booking new_booking;
 
 			new_booking.id = total_bookings == 0 ? 1 : all_bookings[total_bookings - 1].id + 1;
-
 			new_booking.customer_id = get_int("Enter customer ID: ", 0, MAX_CUSTOMER_ID);
+
 			if (!check_customer_id_exists(new_booking.customer_id))
 			{
 				printf("Customer does not exist.\n");
@@ -216,15 +218,15 @@ int main(void)
 			new_booking.player_count = get_int("Enter number of players: ", 0, MAX_PLAYER_COUNT);
 			new_booking.active = true;
 
-			if (!add_booking(&new_booking) || !update_bookings_in_file(bookings_file))
+			if (add_booking(&new_booking) && !update_bookings_in_file(bookings_file))
 			{
-				printf("The booking has not been added.\n");
-				load_bookings_from_file(bookings_file);
+				printf("Booking added!\n");
+				print_booking(&new_booking);
 				break;
 			}
 
-			printf("Booking added!\n");
-			print_booking(&new_booking);
+			printf("The booking has not been added.\n");
+			load_bookings_from_file(bookings_file);
 			break;
 		}
 		case 10:
