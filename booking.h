@@ -27,5 +27,4 @@ bool update_bookings_in_file(const char *filename);
 bool add_booking(const Booking *booking);
 void print_booking(const Booking *booking);
 void print_all_bookings(void);
-
 #endif
