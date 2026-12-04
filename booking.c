@@ -120,7 +120,7 @@ bool add_booking(const Booking *booking)
 
 	if (total_bookings == booking_limit)
 	{
-		if (!allocate_memory_for_bookings(total_bookings > 0 ? total_bookings : 5) * 2)
+		if (!allocate_memory_for_bookings((total_bookings > 0 ? total_bookings : 5) * 2))
 		{
 			return false;
 		}

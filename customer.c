@@ -130,7 +130,7 @@ bool add_customer(const Customer *customer)
 
 	if (total_customers == customer_limit)
 	{
-		if (!allocate_memory_for_customers(total_customers > 0 ? total_customers : 5) * 2)
+		if (!allocate_memory_for_customers((total_customers > 0 ? total_customers : 5) * 2))
 		{
 			return false;
 		}
