@@ -33,7 +33,7 @@ int main(void)
 	while (run_program)
 	{
 		print_menu();
-		user_choice = get_int("Enter choice: ", 0, 11);
+		user_choice = get_int("Enter choice: ", 0, 12);
 
 		switch (user_choice)
 		{
@@ -251,6 +251,25 @@ int main(void)
 				printf("We did not find any bookings!\n");
 			break;
 		}
+		case 12:
+		{
+			int search_lane = get_int("Enter lane number: ", 1, lanes);
+
+			int found = 0;
+
+			for (int i = 0; i < total_bookings; i++)
+			{
+				if (all_bookings[i].lane_number == search_lane)
+				{
+					print_booking(&all_bookings[i]);
+					found = 1;
+				}
+			}
+
+			if (!found)
+				printf("We did not find any bookings!\n");
+			break;
+		}
 		case 0:
 		{
 			run_program = false;
@@ -279,5 +298,6 @@ void print_menu()
 	printf("9. Add a booking\n");
 	printf("10. Show all bookings\n");
 	printf("11. Search for bookings by customer\n");
+	printf("12. Search for bookings by lane\n");
 	printf("0. Quit\n");
 }
