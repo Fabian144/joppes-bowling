@@ -9,7 +9,7 @@ void print_menu();
 
 int main(void)
 {
-	printf("\nWelcome to Joppes Bowling!\n");
+	printf("\nWelcome to Joppes Bowling!\n\n");
 
 	const char *customers_file = "customers.txt";
 	const char *bookings_file = "bookings.txt";
@@ -287,7 +287,7 @@ int main(void)
 
 void print_menu()
 {
-	printf("\n1. Create a new customer\n");
+	printf("1. Create a new customer\n");
 	printf("2. Delete a customer\n");
 	printf("3. Show all customers\n");
 	printf("4. Search for a customer by ID\n");
