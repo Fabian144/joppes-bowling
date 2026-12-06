@@ -221,7 +221,7 @@ int main(void)
 			if (add_booking(&new_booking) && !update_bookings_in_file(bookings_file))
 			{
 				printf("Booking added!\n");
-				print_booking(&new_booking);
+				print_booking(&new_booking, total_bookings - 1);
 				break;
 			}
 
@@ -242,7 +242,7 @@ int main(void)
 			{
 				if (all_bookings[i].customer_id == search_id)
 				{
-					print_booking(&all_bookings[i]);
+					print_booking(&all_bookings[i], i);
 					found = 1;
 				}
 			}
@@ -261,7 +261,7 @@ int main(void)
 			{
 				if (all_bookings[i].lane_number == search_lane)
 				{
-					print_booking(&all_bookings[i]);
+					print_booking(&all_bookings[i], i);
 					found = 1;
 				}
 			}

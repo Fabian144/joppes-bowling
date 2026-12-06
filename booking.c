@@ -2,6 +2,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include "booking.h"
+#include "customer.h"
 
 Booking *all_bookings = NULL;
 int total_bookings = 0;
@@ -138,22 +139,24 @@ bool add_booking(const Booking *booking)
 	return true;
 }
 
-void print_booking(const Booking *booking)
+void print_booking(const Booking *booking, int index)
 {
-	printf("\nBooking %d:   \n", booking->id);
-	printf("ID          = %d\n", booking->id);
-	printf("Customer ID = %d\n", booking->customer_id);
-	printf("Lane        = %d\n", booking->lane_number);
-	printf("Date        = %s\n", booking->date);
-	printf("Time        = %s\n", booking->time);
-	printf("Players     = %d\n", booking->player_count);
-	printf("Active      = %s\n", booking->active ? "Yes" : "No");
+	Customer customer = get_customer_by_id(booking->customer_id);
+
+	printf("\nBooking %d:   \n", index);
+	printf("ID       = %d\n", booking->id);
+	printf("Customer = %s (ID: %d)\n", customer.name, booking->customer_id);
+	printf("Lane     = %d\n", booking->lane_number);
+	printf("Date     = %s\n", booking->date);
+	printf("Time     = %s\n", booking->time);
+	printf("Players  = %d\n", booking->player_count);
+	printf("Active   = %s\n", booking->active ? "Yes" : "No");
 }
 
 void print_all_bookings(void)
 {
 	for (int i = 0; i < total_bookings; i++)
 	{
-		print_booking(&all_bookings[i]);
+		print_booking(&all_bookings[i], i);
 	}
 }
