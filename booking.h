@@ -4,6 +4,8 @@
 #include <stdbool.h>
 
 #define MAX_PLAYER_COUNT 6
+#define MAX_DATE_STRING_LENGTH 12
+#define MAX_TIME_STRING_LENGTH 12
 
 typedef struct
 {

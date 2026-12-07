@@ -9,7 +9,7 @@ void print_menu();
 
 int main(void)
 {
-	printf("\nWelcome to Joppes Bowling!\n\n");
+	printf("\nWelcome to Joppes Bowling!\n");
 
 	const char *customers_file = "customers.txt";
 	const char *bookings_file = "bookings.txt";
@@ -33,7 +33,7 @@ int main(void)
 	while (run_program)
 	{
 		print_menu();
-		user_choice = get_int("Enter choice: ", 0, 12);
+		user_choice = get_int("Enter choice: ", 0, 13);
 
 		switch (user_choice)
 		{
@@ -42,8 +42,8 @@ int main(void)
 			Customer new_customer;
 
 			new_customer.id = total_customers == 0 ? 1 : all_customers[total_customers - 1].id + 1;
-			get_string("Enter name: ", new_customer.name, sizeof(new_customer.name));
-			get_string("Enter address: ", new_customer.address, sizeof(new_customer.address));
+			get_string("Enter name: ", new_customer.name, MAX_CUSTOMER_NAME_LENGTH - 1);
+			get_string("Enter address: ", new_customer.address, MAX_CUSTOMER_ADDRESS_LENGTH - 1);
 			new_customer.total_games = 0;
 			new_customer.regular = false;
 
@@ -87,7 +87,7 @@ int main(void)
 			break;
 		case 4:
 		{
-			int search_id = get_int("Enter customer id: ", 1, MAX_CUSTOMER_ID);
+			int search_id = get_int("Enter customer ID: ", 1, MAX_CUSTOMER_ID);
 
 			Customer customer = get_customer_by_id(search_id);
 
@@ -105,7 +105,7 @@ int main(void)
 		{
 			char search_name[MAX_CUSTOMER_NAME_LENGTH];
 
-			get_string("Enter customer name (case sensitive): ", search_name, MAX_CUSTOMER_NAME_LENGTH);
+			get_string("Enter customer name (case sensitive): ", search_name, MAX_CUSTOMER_NAME_LENGTH - 1);
 			Customer customer = get_customer_by_name(search_name);
 
 			if (strstr(customer.name, search_name) != NULL)
@@ -121,7 +121,7 @@ int main(void)
 		case 6:
 		{
 			char new_name[MAX_CUSTOMER_NAME_LENGTH];
-			int id = get_int("Enter customer id: ", 1, MAX_CUSTOMER_ID);
+			int id = get_int("Enter customer ID: ", 1, MAX_CUSTOMER_ID);
 
 			if (!check_customer_id_exists(id))
 			{
@@ -148,7 +148,7 @@ int main(void)
 		case 7:
 		{
 			char new_address[MAX_CUSTOMER_ADDRESS_LENGTH];
-			int id = get_int("Enter customer id: ", 1, MAX_CUSTOMER_ID);
+			int id = get_int("Enter customer ID: ", 1, MAX_CUSTOMER_ID);
 
 			if (!check_customer_id_exists(id))
 			{
@@ -175,7 +175,7 @@ int main(void)
 		case 8:
 		{
 			int new_total_games;
-			int id = get_int("Enter customer id: ", 1, MAX_CUSTOMER_ID);
+			int id = get_int("Enter customer ID: ", 1, MAX_CUSTOMER_ID);
 
 			if (!check_customer_id_exists(id))
 			{
@@ -213,8 +213,8 @@ int main(void)
 			}
 
 			new_booking.lane_number = get_int("Enter lane number: ", 1, lanes);
-			get_string("Enter booking date (yyyy-mm-dd): ", new_booking.date, sizeof(new_booking.date));
-			get_string("Enter booking time (HH:MM-HH:MM): ", new_booking.time, sizeof(new_booking.time));
+			get_string("Enter booking date (yyyy-mm-dd): ", new_booking.date, MAX_DATE_STRING_LENGTH - 1);
+			get_string("Enter booking time (HH:MM-HH:MM): ", new_booking.time, MAX_TIME_STRING_LENGTH - 1);
 			new_booking.player_count = get_int("Enter number of players: ", 0, MAX_PLAYER_COUNT);
 			new_booking.active = true;
 
@@ -234,8 +234,7 @@ int main(void)
 			break;
 		case 11:
 		{
-			int search_id = get_int("Enter customer id: ", 1, MAX_CUSTOMER_ID);
-
+			int search_id = get_int("Enter customer ID: ", 1, MAX_CUSTOMER_ID);
 			int found = 0;
 
 			for (int i = 0; i < total_bookings; i++)
@@ -248,13 +247,14 @@ int main(void)
 			}
 
 			if (!found)
+			{
 				printf("We did not find any bookings!\n");
+			}
 			break;
 		}
 		case 12:
 		{
 			int search_lane = get_int("Enter lane number: ", 1, lanes);
-
 			int found = 0;
 
 			for (int i = 0; i < total_bookings; i++)
@@ -267,7 +267,31 @@ int main(void)
 			}
 
 			if (!found)
+			{
 				printf("We did not find any bookings!\n");
+			}
+			break;
+		}
+		case 13:
+		{
+			char search_date[MAX_DATE_STRING_LENGTH];
+			int found = 0;
+
+			get_string("Enter booking date (yyyy-mm-dd): ", search_date, MAX_DATE_STRING_LENGTH - 1);
+
+			for (int i = 0; i < total_bookings; i++)
+			{
+				if (strcmp(all_bookings[i].date, search_date) == 0)
+				{
+					print_booking(&all_bookings[i], i);
+					found = 1;
+				}
+			};
+
+			if (!found)
+			{
+				printf("We did not find any bookings!\n");
+			}
 			break;
 		}
 		case 0:
@@ -287,7 +311,7 @@ int main(void)
 
 void print_menu()
 {
-	printf("1. Create a new customer\n");
+	printf("\n1. Create a new customer\n");
 	printf("2. Delete a customer\n");
 	printf("3. Show all customers\n");
 	printf("4. Search for a customer by ID\n");
@@ -300,6 +324,7 @@ void print_menu()
 	printf("10. Show all bookings\n");
 	printf("11. Search for bookings by customer\n");
 	printf("12. Search for bookings by lane\n");
+	printf("13. Search for bookings by date\n");
 	printf("-----------------------------------\n");
 	printf("0. Quit\n\n");
 }
