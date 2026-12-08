@@ -25,7 +25,7 @@ bool check_customer_id_exists(const int id)
 	return false;
 }
 
-int get_index_by_id(const int id)
+int get_customer_index_by_id(const int id)
 {
 	for (int i = 0; i < total_customers; i++)
 	{
@@ -154,7 +154,7 @@ bool delete_customer(int id)
 		return false;
 	}
 
-	int customer_index = get_index_by_id(id);
+	int customer_index = get_customer_index_by_id(id);
 
 	for (int i = customer_index; i < total_customers - 1; i++)
 	{

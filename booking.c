@@ -9,7 +9,7 @@ int total_bookings = 0;
 int booking_limit = 0;
 int lanes = 15;
 
-const char *format_scan = "ID: %d; Customer ID: %d; Lane number: %d; Date: %11[^;]; Time: %11[^;\n]; Player count: %d; Active: %s\n";
+const char *format_scan = "ID: %d; Customer ID: %d; Lane number: %d; Date: %11[^;]; Time: %12[^;\n]; Player count: %d; Active: %s\n";
 const char *format_print = "ID: %d; Customer ID: %d; Lane number: %d; Date: %s; Time: %s; Player count: %d; Active: %s\n";
 
 bool check_booking_id_exists(const int id)
@@ -23,6 +23,19 @@ bool check_booking_id_exists(const int id)
 	}
 
 	return false;
+}
+
+int get_booking_index_by_id(const int id)
+{
+	for (int i = 0; i < total_bookings; i++)
+	{
+		if (all_bookings[i].id == id)
+		{
+			return i;
+		}
+	}
+
+	return -1;
 }
 
 bool allocate_memory_for_bookings(size_t amount)
@@ -139,7 +152,7 @@ bool add_booking(const Booking *booking)
 	return true;
 }
 
-bool deactivate_booking(int id)
+bool deactivate_booking(const int id)
 {
 	if (!check_booking_id_exists(id))
 	{
@@ -147,7 +160,10 @@ bool deactivate_booking(int id)
 		return false;
 	}
 
-	
+	for (int i = 0; i < total_bookings; i++)
+	{
+		all_bookings[i].active = false;
+	}
 
 	return true;
 }

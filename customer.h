@@ -20,7 +20,7 @@ extern Customer *all_customers;
 extern int total_customers;
 
 bool check_customer_id_exists(const int id);
-int get_index_by_id(const int id);
+int get_customer_index_by_id(const int id);
 bool allocate_memory_for_customers(size_t amount);
 bool load_customers_from_file(const char *filename);
 bool update_customers_in_file(const char *filename);
