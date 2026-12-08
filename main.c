@@ -61,7 +61,6 @@ int main(void)
 		case 2:
 		{
 			int id = get_int("Enter the id of the customer you want to delete: ", 1, MAX_CUSTOMER_ID);
-			int customer_index = get_index_by_id(id);
 
 			if (!check_customer_id_exists(id))
 			{
@@ -70,6 +69,7 @@ int main(void)
 			}
 
 			delete_customer(id);
+			int customer_index = get_index_by_id(id);
 
 			if (update_customers_in_file(customers_file))
 			{
