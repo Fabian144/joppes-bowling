@@ -139,6 +139,19 @@ bool add_booking(const Booking *booking)
 	return true;
 }
 
+bool deactivate_booking(int id)
+{
+	if (!check_booking_id_exists(id))
+	{
+		printf("Booking does not exist.\n");
+		return false;
+	}
+
+	
+
+	return true;
+}
+
 void print_booking(const Booking *booking, int index)
 {
 	Customer customer = get_customer_by_id(booking->customer_id);
