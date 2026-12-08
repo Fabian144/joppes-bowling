@@ -156,7 +156,7 @@ void print_booking(const Booking *booking, int index)
 {
 	Customer customer = get_customer_by_id(booking->customer_id);
 
-	printf("\nBooking %d:   \n", index);
+	printf("\nBooking %d:   \n", index + 1);
 	printf("ID       = %d\n", booking->id);
 	printf("Customer = %s (ID: %d)\n", customer.name, booking->customer_id);
 	printf("Lane     = %d\n", booking->lane_number);
