@@ -217,7 +217,7 @@ int main(void)
 			new_booking.player_count = get_int("Enter number of players: ", 0, MAX_PLAYER_COUNT);
 			new_booking.active = true;
 
-			if (add_booking(&new_booking) && !update_bookings_in_file(bookings_file))
+			if (add_booking(&new_booking) && update_bookings_in_file(bookings_file))
 			{
 				printf("Booking added!\n");
 				print_booking(&new_booking, total_bookings - 1);
