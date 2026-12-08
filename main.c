@@ -68,16 +68,15 @@ int main(void)
 				break;
 			}
 
-			delete_customer(id);
 			int customer_index = get_index_by_id(id);
 
-			if (update_customers_in_file(customers_file))
+			if (delete_customer(id) && update_customers_in_file(customers_file))
 			{
 				printf("The customer %s has been deleted!\n", all_customers[customer_index].name);
 				break;
 			}
 
-			printf("The customer %s has not been deleted.\n", all_customers[customer_index].name);
+			printf("The customer has not been deleted.\n");
 			load_customers_from_file(customers_file);
 			break;
 		}
