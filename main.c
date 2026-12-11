@@ -6,6 +6,7 @@
 #include "safe_input.h"
 
 void print_menu();
+void print_booking_editor();
 
 int main(void)
 {
@@ -229,33 +230,9 @@ int main(void)
 			break;
 		}
 		case 10:
-		{
-			int id = get_int("Enter the id of the booking you want to deactivate: ", 1, MAX_BOOKING_ID);
-
-			if (!check_booking_id_exists(id))
-			{
-				printf("Booking does not exist.\n");
-				break;
-			}
-
-			deactivate_booking(id);
-
-			if (update_bookings_in_file(bookings_file))
-			{
-				int booking_index = get_booking_index_by_id(id);
-				printf("The booking has been deactivated!\n");
-				print_booking(&all_bookings[booking_index], booking_index);
-				break;
-			}
-
-			printf("The booking has not been deactivated.\n");
-			load_bookings_from_file(bookings_file);
-			break;
-		}
-		case 11:
 			print_all_bookings();
 			break;
-		case 12:
+		case 11:
 		{
 			int search_id = get_int("Enter customer ID: ", 1, MAX_CUSTOMER_ID);
 			int found = 0;
@@ -275,7 +252,7 @@ int main(void)
 			}
 			break;
 		}
-		case 13:
+		case 12:
 		{
 			int search_lane = get_int("Enter lane number: ", 1, lanes);
 			int found = 0;
@@ -295,7 +272,7 @@ int main(void)
 			}
 			break;
 		}
-		case 14:
+		case 13:
 		{
 			char search_date[MAX_DATE_STRING_LENGTH];
 			int found = 0;
@@ -314,6 +291,50 @@ int main(void)
 			if (!found)
 			{
 				printf("We did not find any bookings!\n");
+			}
+			break;
+		}
+		case 14:
+		{
+			int user_choice;
+			int run_menu = true;
+
+			while (run_menu)
+			{
+				print_booking_editor();
+				user_choice = get_int("Enter choice: ", 0, 14);
+
+				switch (user_choice)
+				{
+				case 1:
+				{
+					int id = get_int("Enter the id of the booking you want to deactivate: ", 1, MAX_BOOKING_ID);
+
+					if (!check_booking_id_exists(id))
+					{
+						printf("Booking does not exist.\n");
+						break;
+					}
+
+					if (deactivate_booking(id) && update_bookings_in_file(bookings_file))
+					{
+						int booking_index = get_booking_index_by_id(id);
+						printf("The booking has been deactivated!\n");
+						print_booking(&all_bookings[booking_index], booking_index);
+						break;
+					}
+
+					printf("The booking has not been deactivated.\n");
+					load_bookings_from_file(bookings_file);
+					break;
+				}
+				case 0:
+					run_menu = false;
+					break;
+				default:
+					printf("Invalid choice! Try again!\n");
+					break;
+				}
 			}
 			break;
 		}
@@ -344,11 +365,17 @@ void print_menu()
 	printf("8. Update a customers total games\n");
 	printf("-----------------------------------\n");
 	printf("9. Add a booking\n");
-	printf("10. Deactivate a booking\n");
-	printf("11. Show all bookings\n");
-	printf("12. Search for bookings by customer\n");
-	printf("13. Search for bookings by lane\n");
-	printf("14. Search for bookings by date\n");
+	printf("10. Show all bookings\n");
+	printf("11. Search for bookings by customer\n");
+	printf("12. Search for bookings by lane\n");
+	printf("13. Search for bookings by date\n");
+	printf("14. Show booking editor menu\n");
 	printf("-----------------------------------\n");
+	printf("0. Quit\n\n");
+}
+
+void print_booking_editor()
+{
+	printf("\n1. Deactivate a booking\n");
 	printf("0. Quit\n\n");
 }

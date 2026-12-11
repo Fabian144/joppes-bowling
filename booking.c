@@ -166,7 +166,7 @@ bool deactivate_booking(const int id)
 		{
 			if (!all_bookings[i].active)
 			{
-				printf("Booking is already inactive.");
+				printf("Booking is already inactive.\n");
 				return false;
 			}
 			all_bookings[i].active = false;
