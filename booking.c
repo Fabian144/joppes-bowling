@@ -25,6 +25,8 @@ bool check_booking_id_exists(const int id)
 	return false;
 }
 
+
+
 int get_booking_index_by_id(const int id)
 {
 	for (int i = 0; i < total_bookings; i++)

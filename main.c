@@ -6,7 +6,7 @@
 #include "safe_input.h"
 
 void print_menu();
-void print_booking_editor();
+void print_booking_edit_menu();
 
 int main(void)
 {
@@ -297,7 +297,7 @@ int main(void)
 
 			while (run_menu)
 			{
-				print_booking_editor();
+				print_booking_edit_menu();
 				user_choice = get_int("Enter choice: ", 0, 14);
 
 				switch (user_choice)
@@ -365,12 +365,12 @@ void print_menu()
 	printf("11. Search for bookings by customer\n");
 	printf("12. Search for bookings by lane\n");
 	printf("13. Search for bookings by date\n");
-	printf("14. Show booking editor menu\n");
+	printf("14. Show booking edit menu\n");
 	printf("-----------------------------------\n");
 	printf("0. Quit\n\n");
 }
 
-void print_booking_editor()
+void print_booking_edit_menu()
 {
 	printf("\n1. Deactivate a booking\n");
 	printf("0. Quit\n\n");
