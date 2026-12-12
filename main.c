@@ -356,16 +356,16 @@ void print_menu()
 	printf("3. Show all customers\n");
 	printf("4. Search for a customer by ID\n");
 	printf("5. Search for a customer by name\n");
-	printf("6. Update a customers name\n");
-	printf("7. Update a customers address\n");
-	printf("8. Update a customers total games\n");
+	printf("6. Edit a customers name\n");
+	printf("7. Edit a customers address\n");
+	printf("8. Edit a customers total games\n");
 	printf("-----------------------------------\n");
 	printf("9. Add a booking\n");
 	printf("10. Show all bookings\n");
 	printf("11. Search for bookings by customer\n");
 	printf("12. Search for bookings by lane\n");
 	printf("13. Search for bookings by date\n");
-	printf("14. Show booking edit menu\n");
+	printf("14. Edit a booking\n");
 	printf("-----------------------------------\n");
 	printf("0. Quit\n\n");
 }
