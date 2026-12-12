@@ -38,7 +38,7 @@ int get_customer_index_by_id(const int id)
 	return -1;
 }
 
-bool allocate_memory_for_customers(size_t amount)
+bool allocate_memory_for_customers(const size_t amount)
 {
 	Customer *tmp = realloc(all_customers, amount * sizeof(*all_customers));
 	if (tmp == NULL)
@@ -146,7 +146,7 @@ bool add_customer(const Customer *customer)
 	return true;
 }
 
-bool delete_customer(int id)
+bool delete_customer(const int id)
 {
 	if (!check_customer_id_exists(id))
 	{
@@ -165,7 +165,7 @@ bool delete_customer(int id)
 	return true;
 }
 
-bool update_customer_name(int id, char *new_name)
+bool update_customer_name(const int id, const char *new_name)
 {
 	if (!check_customer_id_exists(id))
 	{
@@ -185,7 +185,7 @@ bool update_customer_name(int id, char *new_name)
 	return false;
 }
 
-bool update_customer_address(int id, char *new_address)
+bool update_customer_address(const int id, const char *new_address)
 {
 	if (!check_customer_id_exists(id))
 	{
@@ -205,7 +205,7 @@ bool update_customer_address(int id, char *new_address)
 	return false;
 }
 
-bool update_customer_total_games(int id, int new_total)
+bool update_customer_total_games(const int id, const int new_total)
 {
 	if (!check_customer_id_exists(id))
 	{
@@ -247,7 +247,7 @@ void print_all_customers(void)
 	}
 }
 
-Customer get_customer_by_id(int id)
+Customer get_customer_by_id(const int id)
 {
 	for (int i = 0; i < total_customers; i++)
 	{
@@ -261,7 +261,7 @@ Customer get_customer_by_id(int id)
 	return c;
 }
 
-Customer get_customer_by_name(char *name)
+Customer get_customer_by_name(const char *name)
 {
 	for (int i = 0; i < total_customers; i++)
 	{
