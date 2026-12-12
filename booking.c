@@ -38,7 +38,7 @@ int get_booking_index_by_id(const int id)
 	return -1;
 }
 
-bool allocate_memory_for_bookings(size_t amount)
+bool allocate_memory_for_bookings(const size_t amount)
 {
 	Booking *tmp = realloc(all_bookings, amount * sizeof(*all_bookings));
 	if (tmp == NULL)
@@ -176,7 +176,7 @@ bool deactivate_booking(const int id)
 	return true;
 }
 
-void print_booking(const Booking *booking, int index)
+void print_booking(const Booking *booking, const int index)
 {
 	Customer customer = get_customer_by_id(booking->customer_id);
 
