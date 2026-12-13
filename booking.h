@@ -30,6 +30,7 @@ bool load_bookings_from_file(const char *filename);
 bool update_bookings_in_file(const char *filename);
 bool add_booking(const Booking *booking);
 bool deactivate_booking(const int id);
+bool update_booking_lane_number(const int id, const int new_lane);
 void print_booking(const Booking *booking, const int index);
 void print_all_bookings(void);
 #endif
