@@ -31,6 +31,7 @@ bool update_bookings_in_file(const char *filename);
 bool add_booking(const Booking *booking);
 bool deactivate_booking(const int id);
 bool update_booking_lane_number(const int id, const int new_lane);
+bool update_booking_date(const int id, const char *new_date);
 void print_booking(const Booking *booking, const int index);
 void print_all_bookings(void);
 #endif

@@ -298,7 +298,7 @@ int main(void)
 			while (run_menu)
 			{
 				print_booking_edit_menu();
-				user_choice = get_int("Enter choice: ", 0, 2);
+				user_choice = get_int("Enter choice: ", 0, 3);
 
 				switch (user_choice)
 				{
@@ -348,6 +348,33 @@ int main(void)
 					}
 
 					printf("The bookings lane number has not been changed.\n");
+					load_bookings_from_file(bookings_file);
+					break;
+				}
+				case 3:
+				{
+					char new_date[MAX_DATE_STRING_LENGTH];
+					int id = get_int("Enter booking ID: ", 1, MAX_BOOKING_ID);
+
+					if (!check_booking_id_exists(id))
+					{
+						printf("Booking does not exist.\n");
+						break;
+					}
+
+					get_string("Enter new date (yyyy-mm-dd): ", new_date, MAX_DATE_STRING_LENGTH - 1);
+					update_booking_date(id, new_date);
+
+					if (update_bookings_in_file(bookings_file))
+					{
+						int booking_index = get_booking_index_by_id(id);
+
+						printf("The bookings date has been changed!\n");
+						print_booking(&all_bookings[booking_index], booking_index);
+						break;
+					}
+
+					printf("The bookings date has not been changed.\n");
 					load_bookings_from_file(bookings_file);
 					break;
 				}
@@ -401,5 +428,6 @@ void print_booking_edit_menu()
 {
 	printf("\n1. Deactivate a booking\n");
 	printf("2. Edit a bookings lane number\n");
+	printf("3. Edit a bookings date\n");
 	printf("0. Quit\n\n");
 }
