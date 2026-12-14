@@ -400,6 +400,6 @@ void print_menu()
 void print_booking_edit_menu()
 {
 	printf("\n1. Deactivate a booking\n");
-	printf("2. Edit the lane nr. of a booking\n");
+	printf("2. Edit a bookings lane number\n");
 	printf("0. Quit\n\n");
 }
