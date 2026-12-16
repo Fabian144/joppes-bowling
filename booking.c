@@ -218,6 +218,26 @@ bool update_booking_date(const int id, const char *new_date)
 	return false;
 }
 
+bool update_booking_time(const int id, const char *new_time)
+{
+	if (!check_booking_id_exists(id))
+	{
+		printf("Booking does not exist.\n");
+		return false;
+	}
+
+	for (int i = 0; i < total_bookings; i++)
+	{
+		if (all_bookings[i].id == id)
+		{
+			strcpy(all_bookings[i].time, new_time);
+			return true;
+		}
+	}
+
+	return false;
+}
+
 void print_booking(const Booking *booking, const int index)
 {
 	Customer customer = get_customer_by_id(booking->customer_id);

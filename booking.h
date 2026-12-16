@@ -25,13 +25,16 @@ extern int lanes;
 
 bool check_booking_id_exists(const int id);
 int get_booking_index_by_id(const int id);
+
 bool allocate_memory_for_bookings(const size_t amount);
 bool load_bookings_from_file(const char *filename);
 bool update_bookings_in_file(const char *filename);
+
 bool add_booking(const Booking *booking);
 bool deactivate_booking(const int id);
 bool update_booking_lane_number(const int id, const int new_lane);
 bool update_booking_date(const int id, const char *new_date);
+bool update_booking_time(const int id, const char *new_time);
 void print_booking(const Booking *booking, const int index);
 void print_all_bookings(void);
 #endif
