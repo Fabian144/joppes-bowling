@@ -116,7 +116,7 @@ bool allocate_memory_for_bookings(const size_t amount)
 
 bool add_booking(const Booking *booking)
 {
-	if (check_booking_id_exists(booking->id) || check_booking_exists(&booking))
+	if (check_booking_id_exists(booking->id))
 	{
 		printf("Booking already exists.\n");
 		return false;
