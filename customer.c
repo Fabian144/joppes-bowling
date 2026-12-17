@@ -9,8 +9,79 @@ Customer *all_customers = NULL;
 int total_customers = 0;
 int customer_limit = 0;
 
-const char *scan_format = "ID: %d; Name: %29[^;\n]; Address: %99[^;\n]; Games: %d; Regular: %s\n";
-const char *print_format = "ID: %d; Name: %s; Address: %s; Games: %d; Regular: %s\n";
+const char *total_customers_format = "Total customers: %d\n";
+const char *customer_scan_format = "ID: %d; Name: %29[^;\n]; Address: %99[^;\n]; Games: %d; Regular: %s\n";
+const char *customer_print_format = "ID: %d; Name: %s; Address: %s; Games: %d; Regular: %s\n";
+
+bool load_total_customers(FILE *file)
+{
+	int prel_total = 0;
+	fscanf(file, total_customers_format, &prel_total);
+
+	if (prel_total >= customer_limit && !allocate_memory_for_customers(prel_total * 2))
+		return false;
+
+	total_customers = prel_total;
+	return true;
+}
+
+bool load_customers_from_file(const char *filename)
+{
+	FILE *file = fopen(filename, "r");
+	if (file == NULL)
+	{
+		printf("Could not load data from %s because the file does not exist or could not be read.\n", filename);
+		return false;
+	}
+
+	if (!load_total_customers(file))
+		return false;
+
+	int count = 0;
+	char regular_customer[6];
+	while (fscanf(file,
+								customer_scan_format,
+								&all_customers[count].id,
+								all_customers[count].name,
+								all_customers[count].address,
+								&all_customers[count].total_games,
+								regular_customer) == 5)
+	{
+		if (strcmp(regular_customer, "Yes") == 0)
+			all_customers[count].regular = true;
+		else
+			all_customers[count].regular = false;
+		count++;
+	}
+
+	fclose(file);
+	return true;
+}
+
+bool update_customers_in_file(const char *filename)
+{
+	FILE *file = fopen(filename, "w");
+	if (file == NULL)
+	{
+		printf("Could not sync customer data because the file %s does not exist or could not be read.\n", filename);
+		return false;
+	}
+
+	fprintf(file, "Total customers: %d\n", total_customers);
+	for (int i = 0; i < total_customers; i++)
+	{
+		fprintf(file,
+						customer_print_format,
+						all_customers[i].id,
+						all_customers[i].name,
+						all_customers[i].address,
+						all_customers[i].total_games,
+						all_customers[i].regular ? "Yes" : "No");
+	}
+
+	fclose(file);
+	return true;
+}
 
 bool check_customer_id_exists(const int id)
 {
@@ -49,74 +120,6 @@ bool allocate_memory_for_customers(const size_t amount)
 
 	all_customers = tmp;
 	customer_limit = amount;
-	return true;
-}
-
-bool load_customers_from_file(const char *filename)
-{
-	FILE *file = fopen(filename, "r");
-	if (file == NULL)
-	{
-		printf("Could not load customers because the file %s does not exist or could not be read.\n", filename);
-		return false;
-	}
-
-	int prel_total_customers = 0;
-	fscanf(file, "Total customers: %d\n", &prel_total_customers);
-
-	if (prel_total_customers >= customer_limit && !allocate_memory_for_customers(prel_total_customers * 2))
-	{
-		return false;
-	}
-
-	total_customers = prel_total_customers;
-	int count = 0;
-	char regular_customer[6];
-	while (fscanf(file,
-								scan_format,
-								&all_customers[count].id,
-								all_customers[count].name,
-								all_customers[count].address,
-								&all_customers[count].total_games,
-								regular_customer) == 5)
-	{
-		if (strcmp(regular_customer, "Yes") == 0)
-		{
-			all_customers[count].regular = true;
-		}
-		else
-		{
-			all_customers[count].regular = false;
-		}
-		count++;
-	}
-
-	fclose(file);
-	return true;
-}
-
-bool update_customers_in_file(const char *filename)
-{
-	FILE *file = fopen(filename, "w");
-	if (file == NULL)
-	{
-		printf("Could not sync customer data because the file %s does not exist or could not be read.\n", filename);
-		return false;
-	}
-
-	fprintf(file, "Total customers: %d\n", total_customers);
-	for (int i = 0; i < total_customers; i++)
-	{
-		fprintf(file,
-						print_format,
-						all_customers[i].id,
-						all_customers[i].name,
-						all_customers[i].address,
-						all_customers[i].total_games,
-						all_customers[i].regular ? "Yes" : "No");
-	}
-
-	fclose(file);
 	return true;
 }
 
