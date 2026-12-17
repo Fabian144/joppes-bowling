@@ -19,12 +19,12 @@ typedef struct
 extern Customer *all_customers;
 extern int total_customers;
 
-bool check_customer_id_exists(const int id);
-int get_customer_index_by_id(const int id);
-
-bool allocate_memory_for_customers(const size_t amount);
 bool load_customers_from_file(const char *filename);
 bool update_customers_in_file(const char *filename);
+
+bool check_customer_id_exists(const int id);
+int get_customer_index_by_id(const int id);
+bool allocate_memory_for_customers(const size_t amount);
 
 bool add_customer(const Customer *customer);
 bool delete_customer(const int id);

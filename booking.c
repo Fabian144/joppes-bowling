@@ -12,48 +12,6 @@ int lanes = 15;
 const char *format_scan = "ID: %d; Customer ID: %d; Lane number: %d; Date: %11[^;]; Time: %12[^;\n]; Player count: %d; Active: %s\n";
 const char *format_print = "ID: %d; Customer ID: %d; Lane number: %d; Date: %s; Time: %s; Player count: %d; Active: %s\n";
 
-bool check_booking_id_exists(const int id)
-{
-	for (int i = 0; i < total_bookings; i++)
-	{
-		if (all_bookings[i].id == id)
-		{
-			return true;
-		}
-	}
-
-	return false;
-}
-
-
-
-int get_booking_index_by_id(const int id)
-{
-	for (int i = 0; i < total_bookings; i++)
-	{
-		if (all_bookings[i].id == id)
-		{
-			return i;
-		}
-	}
-
-	return -1;
-}
-
-bool allocate_memory_for_bookings(const size_t amount)
-{
-	Booking *tmp = realloc(all_bookings, amount * sizeof(*all_bookings));
-	if (tmp == NULL)
-	{
-		printf("Could not allocate memory for more bookings.\n");
-		return false;
-	}
-
-	all_bookings = tmp;
-	booking_limit = amount;
-	return true;
-}
-
 bool load_bookings_from_file(const char *filename)
 {
 	FILE *file = fopen(filename, "r");
@@ -85,13 +43,9 @@ bool load_bookings_from_file(const char *filename)
 								active_booking) == 7)
 	{
 		if (strcmp(active_booking, "Yes") == 0)
-		{
 			all_bookings[count].active = true;
-		}
 		else
-		{
 			all_bookings[count].active = false;
-		}
 		count++;
 	}
 
@@ -123,6 +77,46 @@ bool update_bookings_in_file(const char *filename)
 	}
 
 	fclose(file);
+	return true;
+}
+
+bool check_booking_id_exists(const int id)
+{
+	for (int i = 0; i < total_bookings; i++)
+	{
+		if (all_bookings[i].id == id)
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+int get_booking_index_by_id(const int id)
+{
+	for (int i = 0; i < total_bookings; i++)
+	{
+		if (all_bookings[i].id == id)
+		{
+			return i;
+		}
+	}
+
+	return -1;
+}
+
+bool allocate_memory_for_bookings(const size_t amount)
+{
+	Booking *tmp = realloc(all_bookings, amount * sizeof(*all_bookings));
+	if (tmp == NULL)
+	{
+		printf("Could not allocate memory for more bookings.\n");
+		return false;
+	}
+
+	all_bookings = tmp;
+	booking_limit = amount;
 	return true;
 }
 
