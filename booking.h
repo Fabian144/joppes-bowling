@@ -23,6 +23,7 @@ extern Booking *all_bookings;
 extern int total_bookings;
 extern int lanes;
 
+bool load_total_bookings(FILE *file);
 bool load_bookings_from_file(const char *filename);
 bool update_bookings_in_file(const char *filename);
 
