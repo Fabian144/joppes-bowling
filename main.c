@@ -243,9 +243,7 @@ int main(void)
 			}
 
 			if (!found)
-			{
 				printf("We did not find any bookings!\n");
-			}
 			break;
 		}
 		case 12:
@@ -263,9 +261,7 @@ int main(void)
 			}
 
 			if (!found)
-			{
 				printf("We did not find any bookings!\n");
-			}
 			break;
 		}
 		case 13:
@@ -285,9 +281,7 @@ int main(void)
 			};
 
 			if (!found)
-			{
 				printf("We did not find any bookings!\n");
-			}
 			break;
 		}
 		case 14:

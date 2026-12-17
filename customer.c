@@ -88,9 +88,7 @@ bool check_customer_id_exists(const int id)
 	for (int i = 0; i < total_customers; i++)
 	{
 		if (all_customers[i].id == id)
-		{
 			return true;
-		}
 	}
 
 	return false;
@@ -101,9 +99,7 @@ int get_customer_index_by_id(const int id)
 	for (int i = 0; i < total_customers; i++)
 	{
 		if (all_customers[i].id == id)
-		{
 			return i;
-		}
 	}
 
 	return -1;
@@ -134,9 +130,7 @@ bool add_customer(const Customer *customer)
 	if (total_customers == customer_limit)
 	{
 		if (!allocate_memory_for_customers((total_customers > 0 ? total_customers : 5) * 2))
-		{
 			return false;
-		}
 	}
 
 	all_customers[total_customers].id = customer->id;
@@ -255,9 +249,7 @@ Customer get_customer_by_id(const int id)
 	for (int i = 0; i < total_customers; i++)
 	{
 		if (all_customers[i].id == id)
-		{
 			return all_customers[i];
-		}
 	}
 
 	Customer c = {-1, "John Doe", "Void", -1, false};
@@ -269,9 +261,7 @@ Customer get_customer_by_name(const char *name)
 	for (int i = 0; i < total_customers; i++)
 	{
 		if (strstr(all_customers[i].name, name) != NULL)
-		{
 			return all_customers[i];
-		}
 	}
 
 	Customer c = {-1, "John Doe", "Void", -1, false};

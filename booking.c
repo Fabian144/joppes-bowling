@@ -25,9 +25,7 @@ bool load_bookings_from_file(const char *filename)
 	fscanf(file, "Total bookings: %d\n", &prel_total_bookings);
 
 	if (prel_total_bookings >= booking_limit && !allocate_memory_for_bookings(prel_total_bookings * 2))
-	{
 		return false;
-	}
 
 	total_bookings = prel_total_bookings;
 	int count = 0;
@@ -85,9 +83,7 @@ bool check_booking_id_exists(const int id)
 	for (int i = 0; i < total_bookings; i++)
 	{
 		if (all_bookings[i].id == id)
-		{
 			return true;
-		}
 	}
 
 	return false;
@@ -98,9 +94,7 @@ int get_booking_index_by_id(const int id)
 	for (int i = 0; i < total_bookings; i++)
 	{
 		if (all_bookings[i].id == id)
-		{
 			return i;
-		}
 	}
 
 	return -1;
@@ -122,7 +116,7 @@ bool allocate_memory_for_bookings(const size_t amount)
 
 bool add_booking(const Booking *booking)
 {
-	if (check_booking_id_exists(booking->id))
+	if (check_booking_id_exists(booking->id) || check_booking_exists(&booking))
 	{
 		printf("Booking already exists.\n");
 		return false;
@@ -131,9 +125,7 @@ bool add_booking(const Booking *booking)
 	if (total_bookings == booking_limit)
 	{
 		if (!allocate_memory_for_bookings((total_bookings > 0 ? total_bookings : 5) * 2))
-		{
 			return false;
-		}
 	}
 
 	all_bookings[total_bookings].id = booking->id;
