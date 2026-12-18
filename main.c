@@ -211,7 +211,7 @@ int main(void)
 			new_booking.lane_number = get_int("Enter lane number: ", 1, lanes);
 			get_string("Enter booking date (yyyy-mm-dd): ", new_booking.date, MAX_DATE_STRING_LENGTH - 1);
 			get_string("Enter booking time (HH:MM-HH:MM): ", new_booking.time, MAX_TIME_STRING_LENGTH - 1);
-			new_booking.player_count = get_int("Enter number of players: ", 0, MAX_PLAYER_COUNT);
+			new_booking.player_count = get_int("Enter number of players: ", 1, MAX_PLAYER_COUNT);
 			new_booking.active = true;
 
 			if (add_booking(&new_booking) && update_bookings_in_file(bookings_file))
@@ -410,7 +410,7 @@ int main(void)
 						break;
 					}
 
-					new_player_count = get_int("Enter new player count: ", 0, MAX_PLAYER_COUNT);
+					new_player_count = get_int("Enter new player count: ", 1, MAX_PLAYER_COUNT);
 					update_booking_player_count(id, new_player_count);
 
 					if (update_bookings_in_file(bookings_file))
