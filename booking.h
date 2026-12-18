@@ -36,6 +36,7 @@ bool deactivate_booking(const int id);
 bool update_booking_lane_number(const int id, const int new_lane);
 bool update_booking_date(const int id, const char *new_date);
 bool update_booking_time(const int id, const char *new_time);
+bool update_booking_player_count(const int id, const int new_count);
 void print_booking(const Booking *booking, const int index);
 void print_all_bookings(void);
 #endif

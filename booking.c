@@ -233,6 +233,26 @@ bool update_booking_time(const int id, const char *new_time)
 	return false;
 }
 
+bool update_booking_player_count(const int id, const int new_count)
+{
+	if (!check_booking_id_exists(id))
+	{
+		printf("Booking does not exist.\n");
+		return false;
+	}
+
+	for (int i = 0; i < total_bookings; i++)
+	{
+		if (all_bookings[i].id == id)
+		{
+			all_bookings[i].player_count = new_count;
+			return true;
+		}
+	}
+
+	return false;
+}
+
 void print_booking(const Booking *booking, const int index)
 {
 	Customer customer = get_customer_by_id(booking->customer_id);
