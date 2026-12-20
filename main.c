@@ -7,6 +7,8 @@
 
 void print_menu();
 void print_booking_edit_menu();
+void booking_date_input_process(char *buf);
+void booking_time_input_process(char *buf);
 
 int main(void)
 {
@@ -209,8 +211,8 @@ int main(void)
 			}
 
 			new_booking.lane_number = get_int("Enter lane number: ", 1, lanes);
-			get_string("Enter booking date (yyyy-mm-dd): ", new_booking.date, MAX_DATE_STRING_LENGTH - 1);
-			get_string("Enter booking time (HH:MM-HH:MM): ", new_booking.time, MAX_TIME_STRING_LENGTH - 1);
+			booking_date_input_process(new_booking.date);
+			booking_time_input_process(new_booking.time);
 			new_booking.player_count = get_int("Enter number of players: ", 1, MAX_PLAYER_COUNT);
 			new_booking.active = true;
 
@@ -356,10 +358,9 @@ int main(void)
 						break;
 					}
 
-					get_string("Enter new date (yyyy-mm-dd): ", new_date, MAX_DATE_STRING_LENGTH - 1);
-					update_booking_date(id, new_date);
+					booking_date_input_process(new_date);
 
-					if (update_bookings_in_file(bookings_file))
+					if (update_booking_date(id, new_date) && update_bookings_in_file(bookings_file))
 					{
 						int booking_index = get_booking_index_by_id(id);
 
@@ -383,10 +384,9 @@ int main(void)
 						break;
 					}
 
-					get_string("Enter new time (HH:MM-HH:MM): ", new_time, MAX_TIME_STRING_LENGTH - 1);
-					update_booking_time(id, new_time);
+					booking_time_input_process(new_time);
 
-					if (update_bookings_in_file(bookings_file))
+					if (update_booking_time(id, new_time) && update_bookings_in_file(bookings_file))
 					{
 						int booking_index = get_booking_index_by_id(id);
 
@@ -480,4 +480,38 @@ void print_booking_edit_menu()
 	printf("4. Edit a bookings time\n");
 	printf("5. Edit a bookings player count\n");
 	printf("0. Quit\n\n");
+}
+
+void booking_date_input_process(char *buf)
+{
+	int year = get_int("Enter booking year: ", 2027, 9999);
+	int month = get_int("Enter booking month: ", 1, 12);
+	int day = get_int("Enter booking day: ", 1, 31);
+	snprintf(buf, MAX_DATE_STRING_LENGTH, "%d-%d-%d", year, month, day);
+}
+
+void booking_time_input_process(char *buf)
+{
+	char start_time[6];
+	char end_time[6];
+	int converted_start_time = 0;
+	int converted_end_time = 0;
+	bool hour_apart;
+
+	do
+	{
+		if (converted_end_time != 0 && !hour_apart)
+			printf("End and start time must be in the right format and exactly one hour apart.\n");
+
+		get_string("Enter start time (HH:MM): ", start_time, (MAX_TIME_STRING_LENGTH / 2));
+		get_string("Enter end time (HH:MM): ", end_time, (MAX_TIME_STRING_LENGTH / 2));
+
+		converted_start_time = convert_time_to_int(start_time);
+		converted_end_time = convert_time_to_int(end_time);
+		hour_apart = converted_end_time - converted_start_time == 100;
+	} while (!hour_apart);
+
+	strcpy(buf, start_time);
+	strcat(buf, "-");
+	strcat(buf, end_time);
 }

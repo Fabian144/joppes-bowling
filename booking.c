@@ -123,6 +123,21 @@ bool allocate_memory_for_bookings(const size_t amount)
 	return true;
 }
 
+int convert_time_to_int(char *time)
+{
+	char time_copy[sizeof(time)];
+	strcpy(time_copy, time);
+
+	for (size_t i = 2; i < strlen(time_copy); i++)
+	{
+		time_copy[i] = time_copy[i + 1];
+	}
+
+	int new_time = atoi(time_copy);
+
+	return new_time;
+}
+
 bool add_booking(const Booking *booking)
 {
 	if (check_booking_id_exists(booking->id))
