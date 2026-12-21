@@ -503,8 +503,8 @@ void booking_time_input_process(char *buf)
 		if (converted_end_time != 0 && !hour_apart)
 			printf("End and start time must be in the right format and exactly one hour apart.\n");
 
-		get_string("Enter start time (HH:MM): ", start_time, (MAX_TIME_STRING_LENGTH - 1) / 2);
-		get_string("Enter end time (HH:MM): ", end_time, (MAX_TIME_STRING_LENGTH - 1) / 2);
+		get_string("Enter start time (HH:MM): ", start_time, (MAX_TIME_STRING_LENGTH + 1) / 2);
+		get_string("Enter end time (HH:MM): ", end_time, (MAX_TIME_STRING_LENGTH + 1) / 2);
 
 		converted_start_time = convert_time_to_int(start_time);
 		converted_end_time = convert_time_to_int(end_time);
