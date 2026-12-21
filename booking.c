@@ -201,11 +201,10 @@ bool update_booking_lane_number(const int id, const int new_lane)
 		if (all_bookings[i].id == id)
 		{
 			all_bookings[i].lane_number = new_lane;
-			return true;
 		}
 	}
 
-	return false;
+	return true;
 }
 
 bool update_booking_date(const int id, const char *new_date)
@@ -261,11 +260,10 @@ bool update_booking_player_count(const int id, const int new_count)
 		if (all_bookings[i].id == id)
 		{
 			all_bookings[i].player_count = new_count;
-			return true;
 		}
 	}
 
-	return false;
+	return true;
 }
 
 void print_booking(const Booking *booking, const int index)
