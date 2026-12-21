@@ -10,7 +10,7 @@ int booking_limit = 0;
 int lanes = 15;
 
 const char *total_bookings_format = "Total bookings: %d\n";
-const char *booking_scan_format = "ID: %d; Customer ID: %d; Lane number: %d; Date: %11[^;]; Time: %12[^;\n]; Player count: %d; Active: %s\n";
+const char *booking_scan_format = "ID: %d; Customer ID: %d; Lane number: %d; Date: %10[^;]; Time: %11[^;\n]; Player count: %d; Active: %5s\n";
 const char *booking_print_format = "ID: %d; Customer ID: %d; Lane number: %d; Date: %s; Time: %s; Player count: %d; Active: %s\n";
 
 bool load_bookings_from_file(const char *filename)

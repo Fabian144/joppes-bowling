@@ -10,7 +10,7 @@ int total_customers = 0;
 int customer_limit = 0;
 
 const char *total_customers_format = "Total customers: %d\n";
-const char *customer_scan_format = "ID: %d; Name: %29[^;\n]; Address: %99[^;\n]; Games: %d; Regular: %s\n";
+const char *customer_scan_format = "ID: %d; Name: %30[^;\n]; Address: %100[^;\n]; Games: %d; Regular: %s\n";
 const char *customer_print_format = "ID: %d; Name: %s; Address: %s; Games: %d; Regular: %s\n";
 
 bool load_customers_from_file(const char *filename)
