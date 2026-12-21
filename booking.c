@@ -10,20 +10,8 @@ int booking_limit = 0;
 int lanes = 15;
 
 const char *total_bookings_format = "Total bookings: %d\n";
-const char *bookings_scan_format = "ID: %d; Customer ID: %d; Lane number: %d; Date: %11[^;]; Time: %12[^;\n]; Player count: %d; Active: %s\n";
-const char *bookings_print_format = "ID: %d; Customer ID: %d; Lane number: %d; Date: %s; Time: %s; Player count: %d; Active: %s\n";
-
-bool load_total_bookings(FILE *file)
-{
-	int prel_total = 0;
-	fscanf(file, total_bookings_format, &prel_total);
-
-	if (prel_total >= booking_limit && !allocate_memory_for_bookings(prel_total * 2))
-		return false;
-
-	total_bookings = prel_total;
-	return true;
-}
+const char *booking_scan_format = "ID: %d; Customer ID: %d; Lane number: %d; Date: %11[^;]; Time: %12[^;\n]; Player count: %d; Active: %s\n";
+const char *booking_print_format = "ID: %d; Customer ID: %d; Lane number: %d; Date: %s; Time: %s; Player count: %d; Active: %s\n";
 
 bool load_bookings_from_file(const char *filename)
 {
@@ -40,7 +28,7 @@ bool load_bookings_from_file(const char *filename)
 	int count = 0;
 	char active_booking[6];
 	while (fscanf(file,
-								bookings_scan_format,
+								booking_scan_format,
 								&all_bookings[count].id,
 								&all_bookings[count].customer_id,
 								&all_bookings[count].lane_number,
@@ -73,7 +61,7 @@ bool update_bookings_in_file(const char *filename)
 	for (int i = 0; i < total_bookings; i++)
 	{
 		fprintf(file,
-						bookings_print_format,
+						booking_print_format,
 						all_bookings[i].id,
 						all_bookings[i].customer_id,
 						all_bookings[i].lane_number,
