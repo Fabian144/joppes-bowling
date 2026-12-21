@@ -268,10 +268,10 @@ int main(void)
 		}
 		case 13:
 		{
-			char search_date[MAX_DATE_STRING_LENGTH];
+			char search_date[MAX_DATE_STRING_LENGTH + 1];
 			int found = 0;
 
-			get_string("Enter booking date (yyyy-mm-dd): ", search_date, MAX_DATE_STRING_LENGTH - 1);
+			get_string("Enter booking date (yyyy-mm-dd): ", search_date, MAX_DATE_STRING_LENGTH);
 
 			for (int i = 0; i < total_bookings; i++)
 			{
@@ -349,7 +349,7 @@ int main(void)
 				}
 				case 3:
 				{
-					char new_date[MAX_DATE_STRING_LENGTH];
+					char new_date[MAX_DATE_STRING_LENGTH + 1];
 					int id = get_int("Enter booking ID: ", 1, MAX_BOOKING_ID);
 
 					if (!check_booking_id_exists(id))
@@ -375,7 +375,7 @@ int main(void)
 				}
 				case 4:
 				{
-					char new_time[MAX_TIME_STRING_LENGTH];
+					char new_time[MAX_TIME_STRING_LENGTH + 1];
 					int id = get_int("Enter booking ID: ", 1, MAX_BOOKING_ID);
 
 					if (!check_booking_id_exists(id))
@@ -487,7 +487,7 @@ void booking_date_input_process(char *buf)
 	int year = get_int("Enter booking year: ", 2027, 9999);
 	int month = get_int("Enter booking month: ", 1, 12);
 	int day = get_int("Enter booking day: ", 1, 31);
-	snprintf(buf, MAX_DATE_STRING_LENGTH, "%d-%d-%d", year, month, day);
+	snprintf(buf, MAX_DATE_STRING_LENGTH + 1, "%d-%d-%d", year, month, day);
 }
 
 void booking_time_input_process(char *buf)
@@ -503,8 +503,8 @@ void booking_time_input_process(char *buf)
 		if (converted_end_time != 0 && !hour_apart)
 			printf("End and start time must be in the right format and exactly one hour apart.\n");
 
-		get_string("Enter start time (HH:MM): ", start_time, (MAX_TIME_STRING_LENGTH / 2));
-		get_string("Enter end time (HH:MM): ", end_time, (MAX_TIME_STRING_LENGTH / 2));
+		get_string("Enter start time (HH:MM): ", start_time, (MAX_TIME_STRING_LENGTH - 1) / 2);
+		get_string("Enter end time (HH:MM): ", end_time, (MAX_TIME_STRING_LENGTH - 1) / 2);
 
 		converted_start_time = convert_time_to_int(start_time);
 		converted_end_time = convert_time_to_int(end_time);
