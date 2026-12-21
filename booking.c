@@ -22,8 +22,14 @@ bool load_bookings_from_file(const char *filename)
 		return false;
 	}
 
-	if (!load_total_bookings(file))
+	int current_total = total_bookings;
+	fscanf(file, total_bookings_format, &total_bookings);
+
+	if (!allocate_memory_for_bookings(total_bookings * 2))
+	{
+		total_bookings = current_total;
 		return false;
+	}
 
 	int count = 0;
 	char active_booking[6];

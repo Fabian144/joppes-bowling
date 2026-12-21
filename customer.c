@@ -13,18 +13,6 @@ const char *total_customers_format = "Total customers: %d\n";
 const char *customer_scan_format = "ID: %d; Name: %29[^;\n]; Address: %99[^;\n]; Games: %d; Regular: %s\n";
 const char *customer_print_format = "ID: %d; Name: %s; Address: %s; Games: %d; Regular: %s\n";
 
-bool load_total_customers(FILE *file)
-{
-	int prel_total = 0;
-	fscanf(file, total_customers_format, &prel_total);
-
-	if (prel_total >= customer_limit && !allocate_memory_for_customers(prel_total * 2))
-		return false;
-
-	total_customers = prel_total;
-	return true;
-}
-
 bool load_customers_from_file(const char *filename)
 {
 	FILE *file = fopen(filename, "r");
@@ -34,8 +22,14 @@ bool load_customers_from_file(const char *filename)
 		return false;
 	}
 
-	if (!load_total_customers(file))
+	int current_total = total_customers;
+	fscanf(file, total_customers_format, &total_customers);
+
+	if (!allocate_memory_for_customers(total_customers * 2))
+	{
+		total_customers = current_total;
 		return false;
+	}
 
 	int count = 0;
 	char regular_customer[6];

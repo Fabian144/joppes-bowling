@@ -19,7 +19,6 @@ typedef struct
 extern Customer *all_customers;
 extern int total_customers;
 
-bool load_total_customers(FILE *file);
 bool load_customers_from_file(const char *filename);
 bool update_customers_in_file(const char *filename);
 
