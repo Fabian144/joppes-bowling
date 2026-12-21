@@ -105,7 +105,7 @@ int get_booking_index_by_id(const int id)
 
 int convert_time_to_int(char *time)
 {
-	char time_copy[sizeof(time)];
+	char time_copy[MAX_TIME_STRING_LENGTH + 1];
 	strcpy(time_copy, time);
 
 	for (size_t i = 2; i < strlen(time_copy); i++)
