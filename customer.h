@@ -10,8 +10,8 @@
 typedef struct
 {
 	int id;
-	char name[MAX_CUSTOMER_NAME_LENGTH];
-	char address[MAX_CUSTOMER_ADDRESS_LENGTH];
+	char name[MAX_CUSTOMER_NAME_LENGTH + 1];
+	char address[MAX_CUSTOMER_ADDRESS_LENGTH + 1];
 	int total_games;
 	bool regular;
 } Customer;

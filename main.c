@@ -41,8 +41,8 @@ int main(void)
 			Customer new_customer;
 
 			new_customer.id = total_customers == 0 ? 1 : all_customers[total_customers - 1].id + 1;
-			get_string("Enter name: ", new_customer.name, MAX_CUSTOMER_NAME_LENGTH - 1);
-			get_string("Enter address: ", new_customer.address, MAX_CUSTOMER_ADDRESS_LENGTH - 1);
+			get_string("Enter name: ", new_customer.name, MAX_CUSTOMER_NAME_LENGTH);
+			get_string("Enter address: ", new_customer.address, MAX_CUSTOMER_ADDRESS_LENGTH);
 			new_customer.total_games = 0;
 			new_customer.regular = false;
 
@@ -103,7 +103,7 @@ int main(void)
 		{
 			char search_name[MAX_CUSTOMER_NAME_LENGTH];
 
-			get_string("Enter customer name (case sensitive): ", search_name, MAX_CUSTOMER_NAME_LENGTH - 1);
+			get_string("Enter customer name (case sensitive): ", search_name, MAX_CUSTOMER_NAME_LENGTH);
 			Customer customer = get_customer_by_name(search_name);
 
 			if (strstr(customer.name, search_name) != NULL)
@@ -127,7 +127,7 @@ int main(void)
 				break;
 			}
 
-			get_string("Enter new name: ", new_name, MAX_CUSTOMER_NAME_LENGTH - 1);
+			get_string("Enter new name: ", new_name, MAX_CUSTOMER_NAME_LENGTH);
 			update_customer_name(id, new_name);
 
 			if (update_customers_in_file(customers_file))
@@ -154,7 +154,7 @@ int main(void)
 				break;
 			}
 
-			get_string("Enter new address: ", new_address, MAX_CUSTOMER_ADDRESS_LENGTH - 1);
+			get_string("Enter new address: ", new_address, MAX_CUSTOMER_ADDRESS_LENGTH);
 			update_customer_address(id, new_address);
 
 			if (update_customers_in_file(customers_file))
