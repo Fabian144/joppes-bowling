@@ -29,8 +29,8 @@ bool update_bookings_in_file(const char *filename);
 
 bool check_booking_id_exists(const int id);
 int get_booking_index_by_id(const int id);
-bool allocate_memory_for_bookings(const size_t amount);
 int convert_time_to_int(char *time);
+bool allocate_memory_for_bookings(const size_t amount);
 
 bool add_booking(const Booking *booking);
 bool deactivate_booking(const int id);

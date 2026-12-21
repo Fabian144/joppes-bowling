@@ -109,20 +109,6 @@ int get_booking_index_by_id(const int id)
 	return -1;
 }
 
-bool allocate_memory_for_bookings(const size_t amount)
-{
-	Booking *tmp = realloc(all_bookings, amount * sizeof(*all_bookings));
-	if (tmp == NULL)
-	{
-		printf("Could not allocate memory for more bookings.\n");
-		return false;
-	}
-
-	all_bookings = tmp;
-	booking_limit = amount;
-	return true;
-}
-
 int convert_time_to_int(char *time)
 {
 	char time_copy[sizeof(time)];
@@ -135,6 +121,20 @@ int convert_time_to_int(char *time)
 
 	int new_time = atoi(time_copy);
 	return new_time;
+}
+
+bool allocate_memory_for_bookings(const size_t amount)
+{
+	Booking *tmp = realloc(all_bookings, amount * sizeof(*all_bookings));
+	if (tmp == NULL)
+	{
+		printf("Could not allocate memory for more bookings.\n");
+		return false;
+	}
+
+	all_bookings = tmp;
+	booking_limit = amount;
+	return true;
 }
 
 bool add_booking(const Booking *booking)
