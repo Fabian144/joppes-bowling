@@ -134,7 +134,6 @@ int convert_time_to_int(char *time)
 	}
 
 	int new_time = atoi(time_copy);
-
 	return new_time;
 }
 
