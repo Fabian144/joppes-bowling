@@ -101,7 +101,7 @@ int main(void)
 		}
 		case 5:
 		{
-			char search_name[MAX_CUSTOMER_NAME_LENGTH];
+			char search_name[MAX_CUSTOMER_NAME_LENGTH + 1];
 
 			get_string("Enter customer name (case sensitive): ", search_name, MAX_CUSTOMER_NAME_LENGTH);
 			Customer customer = get_customer_by_name(search_name);
@@ -118,7 +118,7 @@ int main(void)
 		}
 		case 6:
 		{
-			char new_name[MAX_CUSTOMER_NAME_LENGTH];
+			char new_name[MAX_CUSTOMER_NAME_LENGTH + 1];
 			int id = get_int("Enter customer ID: ", 1, MAX_CUSTOMER_ID);
 
 			if (!check_customer_id_exists(id))
@@ -145,7 +145,7 @@ int main(void)
 		}
 		case 7:
 		{
-			char new_address[MAX_CUSTOMER_ADDRESS_LENGTH];
+			char new_address[MAX_CUSTOMER_ADDRESS_LENGTH + 1];
 			int id = get_int("Enter customer ID: ", 1, MAX_CUSTOMER_ID);
 
 			if (!check_customer_id_exists(id))
