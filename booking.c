@@ -92,37 +92,6 @@ bool check_booking_id_exists(const int id)
 	return false;
 }
 
-bool check_double_booking(const Booking *booking)
-{
-	for (int i = 0; i < total_bookings; i++)
-	{
-		const bool active_booking = all_bookings[i].active;
-		const bool lane_matches = all_bookings[i].lane_number == booking->lane_number;
-
-		if (active_booking && lane_matches)
-		{
-			const int date_matches = strcmp(all_bookings[i].date, booking->date);
-
-			if (date_matches != 0)
-				continue;
-
-			int current_booking_times[2];
-			int new_booking_times[2];
-
-			extract_start_and_end_time(all_bookings[i].time, current_booking_times);
-			extract_start_and_end_time(booking->time, new_booking_times);
-
-			const bool time_set_earlier = new_booking_times[1] <= current_booking_times[0];
-			const bool time_set_later = new_booking_times[0] >= current_booking_times[1];
-
-			if (!time_set_earlier && !time_set_later)
-				return true;
-		}
-	}
-
-	return false;
-}
-
 int get_booking_index_by_id(const int id)
 {
 	for (int i = 0; i < total_bookings; i++)
@@ -170,6 +139,37 @@ bool extract_start_and_end_time(const char *time, int arr[])
 	arr[0] = start_time_int;
 	arr[1] = end_time_int;
 	return true;
+}
+
+bool check_double_booking(const Booking *booking)
+{
+	for (int i = 0; i < total_bookings; i++)
+	{
+		const bool active_booking = all_bookings[i].active;
+		const bool lane_matches = all_bookings[i].lane_number == booking->lane_number;
+
+		if (active_booking && lane_matches)
+		{
+			const int date_matches = strcmp(all_bookings[i].date, booking->date);
+
+			if (date_matches != 0)
+				continue;
+
+			int current_booking_times[2];
+			int new_booking_times[2];
+
+			extract_start_and_end_time(all_bookings[i].time, current_booking_times);
+			extract_start_and_end_time(booking->time, new_booking_times);
+
+			const bool time_set_earlier = new_booking_times[1] <= current_booking_times[0];
+			const bool time_set_later = new_booking_times[0] >= current_booking_times[1];
+
+			if (!time_set_earlier && !time_set_later)
+				return true;
+		}
+	}
+
+	return false;
 }
 
 bool allocate_memory_for_bookings(const size_t amount)
