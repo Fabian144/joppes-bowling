@@ -27,8 +27,10 @@ bool load_bookings_from_file(const char *filename);
 bool update_bookings_in_file(const char *filename);
 
 bool check_booking_id_exists(const int id);
+bool check_double_booking(const Booking *booking);
 int get_booking_index_by_id(const int id);
 int convert_time_to_int(char *time);
+bool extract_start_and_end_time(const char *time, int arr[]);
 bool allocate_memory_for_bookings(const size_t amount);
 
 bool add_booking(const Booking *booking);

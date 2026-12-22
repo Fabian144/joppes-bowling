@@ -213,6 +213,13 @@ int main(void)
 			new_booking.lane_number = get_int("Enter lane number: ", 1, lanes);
 			booking_date_input_process(new_booking.date);
 			booking_time_input_process(new_booking.time);
+			
+			if (check_double_booking(&new_booking))
+			{
+				printf("A booking with the same date and time already exists.\n");
+				break;
+			}
+
 			new_booking.player_count = get_int("Enter number of players: ", 1, MAX_PLAYER_COUNT);
 			new_booking.active = true;
 
@@ -271,7 +278,7 @@ int main(void)
 			char search_date[MAX_DATE_STRING_LENGTH + 1];
 			int found = 0;
 
-			get_string("Enter booking date (yyyy-mm-dd): ", search_date, MAX_DATE_STRING_LENGTH);
+			booking_date_input_process(search_date);
 
 			for (int i = 0; i < total_bookings; i++)
 			{
@@ -496,11 +503,11 @@ void booking_time_input_process(char *buf)
 	char end_time[6];
 	int converted_start_time = 0;
 	int converted_end_time = 0;
-	bool hour_apart;
+	bool hour_apart = true;
 
 	do
 	{
-		if (converted_end_time != 0 && !hour_apart)
+		if (!hour_apart)
 			printf("End and start time must be in the right format and exactly one hour apart.\n");
 
 		get_string("Enter start time (HH:MM): ", start_time, (MAX_TIME_STRING_LENGTH + 1) / 2);

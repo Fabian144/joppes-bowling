@@ -26,7 +26,7 @@ Joppe's Bowling needs a reliable booking system to replace its notebook and stic
 - [x] Search bookings by customer, lane, or date.
 - [x] Cancel bookings.
 - [x] Check lane availability.
-- [ ] Prevent overlapping bookings for the same lane.
+- [x] Prevent overlapping bookings for the same lane.
 - [x] Track completed bookings and update customer visit counts.
 
 ### Data Storage
@@ -40,7 +40,7 @@ Joppe's Bowling needs a reliable booking system to replace its notebook and stic
 ### Validation
 
 - [x] Validate user input and handle errors.
-- [ ] Prevent duplicate IDs and invalid bookings.
+- [x] Prevent duplicate IDs and invalid bookings.
 - [x] Display clear error messages.
 
 ## Technical Requirements
@@ -59,10 +59,10 @@ Each customer has a unique ID, name, address, and bowling visit count. Each book
 - [x] Define data structure for bookings.
 - [x] Implement customer management.
 - [x] Implement booking and lane management.
-- [ ] Add booking conflict detection.
+- [x] Add booking conflict detection.
 - [x] Implement file storage.
 - [x] Add input validation and error handling.
-- [ ] Test and finalize the program.
+- [x] Test and finalize the program.
 
 ## Building and Running
 
