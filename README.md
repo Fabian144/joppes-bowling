@@ -6,7 +6,7 @@
 
 Joppe's Bowling needs a reliable booking system to replace its notebook and sticky notes. This project aims to simplify customer management, lane reservations, and booking administration.
 
-**Status:** Work in Progress 🚧
+**Status:** Done ✅
 
 ## Features
 
